@@ -18,6 +18,8 @@ export function parseLegalGameForMode(
   gameMode: GameModeName,
   data: unknown,
 ): RunnerResponse<Game> {
+  // The shape and the game rules, both: a game that breaks either is not one
+  // the engines may be handed.
   const parsed = legalGameSchema.safeParse(data);
   if (!parsed.success) {
     const illegal: RunnerResponse<Game> = {
@@ -27,6 +29,8 @@ export function parseLegalGameForMode(
     };
     return illegal;
   }
+  // A legal game of another mode is refused, so a caller never plays one
+  // mode's game under another's name.
   if (parsed.data.gameMode !== gameMode) {
     const otherMode: RunnerResponse<Game> = {
       errorReason: `Game mode mismatch: expected ${gameMode}, got ${parsed.data.gameMode}`,
@@ -35,6 +39,7 @@ export function parseLegalGameForMode(
     };
     return otherMode;
   }
+  // A legal game of the mode asked for.
   const legal: RunnerResponse<Game> = { data: parsed.data, result: true };
   return legal;
 }

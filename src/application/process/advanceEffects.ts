@@ -26,6 +26,8 @@ export async function advanceEffects(
   gameState: AuthoritativeGameState,
   ports: EnginePorts,
 ): Promise<RunnerResponse<void>> {
+  // What the game owes next: a player's choice, an effect of its own, or
+  // nothing at all once it is over.
   let currentGameState = gameState;
   let expectedEvent = findExpectedEvent(gameState);
   if (expectedEvent === undefined) {
@@ -36,6 +38,8 @@ export async function advanceEffects(
     };
     return alreadyOver;
   }
+  // While the game owes an effect of its own, its procedure builds the event,
+  // drawing from the ports' random source where the rules draw.
   while (expectedEvent?.actionType === 'gameEffect') {
     const event: GameEffectEvent = generateEventFromProcedure(
       currentGameState,
@@ -49,6 +53,7 @@ export async function advanceEffects(
       currentGameState,
       ports,
     );
+    // The storage would not take the effect, so the game stops where it was.
     if (!processResult.result) {
       return processResult;
     }
@@ -56,6 +61,7 @@ export async function advanceEffects(
     // A game that has just ended owes nothing more, and the loop stops.
     expectedEvent = findExpectedEvent(currentGameState);
   }
+  // The game waits on a player's choice, or has ended.
   const advanced: RunnerResponse<void> = { data: undefined, result: true };
   return advanced;
 }

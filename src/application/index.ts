@@ -1,4 +1,5 @@
 /** Application layer: use cases, process pipeline, and port types. Narrow storage payloads in composables before `process/*`. */
+// The runner a server holds: one call per use case, over the ports given.
 export { createGameRunner } from './gameRunner';
 // Default infrastructure: in-memory storage and the live-play random source.
 export {
@@ -6,6 +7,7 @@ export {
   createInMemoryGameStorage,
   mathRandom,
 } from './infra';
+// The ports the runner is given, and what it and they answer.
 export type {
   EnginePorts,
   GameRunner,

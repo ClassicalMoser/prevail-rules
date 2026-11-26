@@ -14,7 +14,18 @@ export type NewGame = Pick<
   'id' | 'whitePlayer' | 'blackPlayer' | 'whiteArmy' | 'blackArmy'
 >;
 
+/**
+ * What the application offers a server: start a game, take a player's
+ * choice, carry the game on to the next choice it owes, and show a viewer
+ * the game. Every call answers a {@link RunnerResponse}, naming the cause
+ * when it could not do what it was asked.
+ */
 export interface GameRunner {
+  /**
+   * Starts a legal game in the mode given, between these players and
+   * armies, and stores it; refused with the reason if the armies break the
+   * mode's rules.
+   */
   startNewGame: (
     gameMode: GameModeName,
     newGame: NewGame,

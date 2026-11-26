@@ -15,6 +15,8 @@ import { startNewGame as startNewGameFunction } from './useCases/startNewGame';
  * @returns The game runner instance, structured according to the GameRunner interface.
  */
 export function createGameRunner(ports: EnginePorts): GameRunner {
+  // Each call is its use case with the ports already given, so a caller
+  // names only the game and what it asks of it.
   const startNewGame = (
     gameMode: GameModeName,
     newGame: NewGame,
@@ -48,6 +50,7 @@ export function createGameRunner(ports: EnginePorts): GameRunner {
   ): Promise<RunnerResponse<ProjectedGame>> =>
     requestGameRecordFunction(gameId, gameMode, visibility, ports);
 
+  // The runner a server holds, one call per use case.
   const runner: GameRunner = {
     advanceUntilPlayerChoice,
     handlePlayerChoiceSubmission,

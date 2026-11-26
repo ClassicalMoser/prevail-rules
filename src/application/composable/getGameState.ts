@@ -17,10 +17,13 @@ export async function getGameState(
   gameMode: GameModeName,
   gameStorage: GameStorage,
 ): Promise<RunnerResponse<AuthoritativeGameState>> {
+  // A missing or illegal game is refused with its cause.
   const game = await getGame(gameId, gameMode, gameStorage);
   if (!game.result) {
     return game;
   }
+
+  // The state the stored game holds now.
   const state: RunnerResponse<AuthoritativeGameState> = {
     data: game.data.gameState,
     result: true,

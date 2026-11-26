@@ -41,12 +41,17 @@ export const startNewGame = async (
 
   // Nothing has happened yet, so the game's stream is empty.
   const candidate: Game = { ...newGame, events: [], gameMode, gameState };
+
+  // The game must be a legal one of this mode, checked as a stored game is
+  // checked when it is loaded; one that is not is refused before anything
+  // is saved.
   const legal = parseLegalGameForMode(gameMode, candidate);
   if (!legal.result) {
     return legal;
   }
   const game = legal.data;
 
+  // The game is stored as it starts.
   const saveResult: PortResponse<void> =
     await ports.gameStorage.saveNewGame(game);
 
