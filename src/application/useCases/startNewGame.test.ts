@@ -5,6 +5,7 @@ import {
   whiteMiniStarterArmy,
   whiteStandardStarterArmy,
 } from '@sampleValues';
+import { createTestGame } from '@testing';
 import { throwIfUndefined } from '@utils';
 import { mathRandom } from '@application/infra';
 
@@ -15,17 +16,8 @@ import type { Game } from '@game';
 
 const gameId = '11111111-1111-4111-8111-111111111111';
 
-/**
- * A legal mini game: its armies keep mini's army rules, as a game must to be
- * started at all.
- */
-const miniGame: NewGame = {
-  blackArmy: blackMiniStarterArmy,
-  blackPlayer: '22222222-2222-4222-8222-222222222222',
-  id: gameId,
-  whiteArmy: whiteMiniStarterArmy,
-  whitePlayer: '33333333-3333-4333-8333-333333333333',
-};
+/** A legal mini game: its armies keep mini's army rules, as a game must to be started at all. */
+const miniGame = createTestGame();
 
 function createEnginePorts(overrides: {
   gameStateSubscribers?: EnginePorts['gameStateSubscribers'];
@@ -44,8 +36,9 @@ function createEnginePorts(overrides: {
 }
 
 describe('startNewGame function', () => {
-  it('notifies matching subscribers with initial game state after save succeeds', async () => {
+  it('tells a subscriber to the game of the new game’s state once it is saved', async () => {
     expect.hasAssertions();
+    // One subscriber, listening to this game in this mode.
     const onGameStateChange = vi.fn();
     const ports = createEnginePorts({
       gameStateSubscribers: [
@@ -60,6 +53,7 @@ describe('startNewGame function', () => {
 
     const outcome = await startNewGame('mini', miniGame, ports);
 
+    // The game started, and its one subscriber was told once.
     expect(outcome).toStrictEqual({ data: undefined, result: true });
     expect(onGameStateChange).toHaveBeenCalledTimes(1);
     const [change] = onGameStateChange.mock.calls[0] ?? [];
@@ -70,8 +64,10 @@ describe('startNewGame function', () => {
     expect(change?.gameState).toBeDefined();
   });
 
-  it('does not notify subscribers when gameId or gameMode does not match', async () => {
+  it('tells only the subscribers to this game in this mode', async () => {
     expect.hasAssertions();
+    // Three subscribers: one to this game, one to another game, and one to
+    // this id in another mode.
     const matching = vi.fn();
     const wrongId = vi.fn();
     const wrongMode = vi.fn();
@@ -100,17 +96,19 @@ describe('startNewGame function', () => {
 
     const outcome = await startNewGame('mini', miniGame, ports);
 
+    // Only the subscriber to this game in this mode hears of it.
     expect(outcome).toStrictEqual({ data: undefined, result: true });
     expect(matching).toHaveBeenCalledTimes(1);
     expect(wrongId).not.toHaveBeenCalled();
     expect(wrongMode).not.toHaveBeenCalled();
   });
 
-  it('returns failure when saveNewGame fails', async () => {
+  it('answers a storage failure, in the storage’s own words, when the game cannot be saved', async () => {
     expect.hasAssertions();
     const ports = createEnginePorts({
       gameStateSubscribers: [],
     });
+    // The storage already holds a game under this id and refuses a second.
     vi.mocked(ports.gameStorage.saveNewGame).mockResolvedValueOnce({
       errorReason: 'Game already exists',
       result: false,
@@ -118,6 +116,7 @@ describe('startNewGame function', () => {
 
     const outcome = await startNewGame('mini', miniGame, ports);
 
+    // The game has not started, and the reason is the storage's.
     expect(outcome).toStrictEqual({
       errorReason: 'Game already exists',
       failure: 'storage',

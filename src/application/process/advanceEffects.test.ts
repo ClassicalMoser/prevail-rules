@@ -1,37 +1,18 @@
 import type { EnginePorts, GameStateChange } from '@application/ports';
 import { eventSchema } from '@events';
-import type { AuthoritativeGameState, Game } from '@game';
+import type { AuthoritativeGameState } from '@game';
 import { createInMemoryEnginePorts } from '@application/infra';
 import { findExpectedEvent } from '@expected';
 import { createEmptyGameState } from '@factories';
 import { PLAY_CARDS_PHASE } from '@game';
-import {
-  blackMiniStarterArmy,
-  tempCommandCards,
-  whiteMiniStarterArmy,
-} from '@sampleValues';
-import { updateCardState } from '@testing';
+import { tempCommandCards } from '@sampleValues';
+import { createTestGame, updateCardState } from '@testing';
 import { updatePhaseState } from '@transforms';
 import { throwIfUndefined } from '@utils';
 import { z } from 'zod';
 import { advanceEffects } from './advanceEffects';
 
 const gameId = 'game-1';
-
-/** A stored game holding the given state; its players and armies don't matter here. */
-function gameWith(gameState: AuthoritativeGameState): Game {
-  const game: Game = {
-    blackArmy: blackMiniStarterArmy,
-    blackPlayer: '22222222-2222-4222-8222-222222222222',
-    events: [],
-    gameMode: 'standard',
-    gameState,
-    id: gameId,
-    whiteArmy: whiteMiniStarterArmy,
-    whitePlayer: '33333333-3333-4333-8333-333333333333',
-  };
-  return game;
-}
 
 /**
  * In-memory ports holding a game in the given state, with its round's stream
@@ -57,7 +38,9 @@ async function portsHolding(
   });
 
   // The game is stored, as a game in play would be.
-  await ports.gameStorage.saveNewGame(gameWith(state));
+  await ports.gameStorage.saveNewGame(
+    createTestGame({ gameMode: 'standard', gameState: state, id: gameId }),
+  );
   return ports;
 }
 
@@ -177,6 +160,33 @@ describe('advanceEffects function', () => {
     expect(findExpectedEvent(last.gameState)).toMatchObject({
       actionType: 'playerChoice',
       choiceType: 'moveCommander',
+    });
+  });
+
+  it('stops with the storage’s refusal when an effect it carried out cannot be recorded', async () => {
+    // The game owes its ending, as above, but storage holds no game under the
+    // id, so nothing can be recorded on it.
+    const initial = createEmptyGameState('standard');
+    const withEmptyWhite = updateCardState(initial, {
+      ...initial.cardState,
+      black: { ...initial.cardState.black, inHand: [tempCommandCards[0]] },
+      white: { ...initial.cardState.white, inHand: [] },
+    });
+    const ports = createInMemoryEnginePorts();
+
+    const result = await advanceEffects(
+      gameId,
+      'standard',
+      withEmptyWhite,
+      ports,
+    );
+
+    // The effect was not kept, so the game did not take it, and the
+    // storage's reason is the answer.
+    expect(result).toStrictEqual({
+      errorReason: 'Game game-1 not found',
+      failure: 'storage',
+      result: false,
     });
   });
 });

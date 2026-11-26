@@ -1,25 +1,10 @@
 import type { GameEffectEvent } from '@events';
-import type { Game } from '@game';
-import { createInitialGameState } from '@factories';
-import { blackMiniStarterArmy, whiteMiniStarterArmy } from '@sampleValues';
+import { createTestGame } from '@testing';
 import { projectGameStateForVisibility } from '@transforms';
 import { createInMemoryGameStorage } from './createInMemoryGameStorage';
 
 /** A new mini game, as `startNewGame` would store it. */
-const game: Game = {
-  blackArmy: blackMiniStarterArmy,
-  blackPlayer: '22222222-2222-4222-8222-222222222222',
-  events: [],
-  gameMode: 'mini',
-  gameState: createInitialGameState({
-    blackArmy: blackMiniStarterArmy,
-    gameMode: 'mini',
-    whiteArmy: whiteMiniStarterArmy,
-  }),
-  id: '11111111-1111-4111-8111-111111111111',
-  whiteArmy: whiteMiniStarterArmy,
-  whitePlayer: '33333333-3333-4333-8333-333333333333',
-};
+const game = createTestGame();
 
 /**
  * Games are kept by id. A saved game can be read back, and its state moved on;

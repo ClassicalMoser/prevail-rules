@@ -1,27 +1,11 @@
 import type { GameStateChange, GameStateSubscriber } from '@application/ports';
 import type { GameEffectEvent } from '@events';
-import type { AuthoritativeGameState, Game } from '@game';
 import { createInMemoryGameStorage } from '@application/infra';
 import { createEmptyGameState } from '@factories';
-import { blackMiniStarterArmy, whiteMiniStarterArmy } from '@sampleValues';
+import { createTestGame } from '@testing';
 import { recordEvent } from './recordEvent';
 
 const gameId = 'game-1';
-
-/** A stored game holding the given state; its players and armies don't matter here. */
-function gameWith(gameState: AuthoritativeGameState): Game {
-  const game: Game = {
-    blackArmy: blackMiniStarterArmy,
-    blackPlayer: '22222222-2222-4222-8222-222222222222',
-    events: [],
-    gameMode: 'standard',
-    gameState,
-    id: gameId,
-    whiteArmy: whiteMiniStarterArmy,
-    whitePlayer: '33333333-3333-4333-8333-333333333333',
-  };
-  return game;
-}
 
 /** A subscriber to this game that keeps every change it is told of. */
 function keepingSubscriber(changes: GameStateChange[]): GameStateSubscriber {
@@ -54,7 +38,9 @@ describe('recordEvent function', () => {
     // change, the second keeps what it is told.
     const state = createEmptyGameState('standard');
     const storage = createInMemoryGameStorage();
-    await storage.saveNewGame(gameWith(state));
+    await storage.saveNewGame(
+      createTestGame({ gameMode: 'standard', gameState: state, id: gameId }),
+    );
     const boom = new Error('socket closed');
     const failing: GameStateSubscriber = {
       gameId,

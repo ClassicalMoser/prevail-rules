@@ -1,34 +1,21 @@
 import type { EnginePorts } from '@application/ports';
 import type { GameEffectEvent } from '@events';
-import type { AuthoritativeGameState, Game } from '@game';
+import type { AuthoritativeGameState } from '@game';
 import { createInMemoryEnginePorts } from '@application/infra';
 import { createEmptyGameState } from '@factories';
-import { blackMiniStarterArmy, whiteMiniStarterArmy } from '@sampleValues';
+import { createTestGame } from '@testing';
 import { processEvent } from './processEvent';
 
 const gameId = 'game-1';
-
-/** A stored game holding the given state; its players and armies don't matter here. */
-function gameWith(gameState: AuthoritativeGameState): Game {
-  const game: Game = {
-    blackArmy: blackMiniStarterArmy,
-    blackPlayer: '22222222-2222-4222-8222-222222222222',
-    events: [],
-    gameMode: 'standard',
-    gameState,
-    id: gameId,
-    whiteArmy: whiteMiniStarterArmy,
-    whitePlayer: '33333333-3333-4333-8333-333333333333',
-  };
-  return game;
-}
 
 /** In-memory ports already holding a game in the given state. */
 async function portsHolding(
   state: AuthoritativeGameState,
 ): Promise<EnginePorts> {
   const ports = createInMemoryEnginePorts();
-  await ports.gameStorage.saveNewGame(gameWith(state));
+  await ports.gameStorage.saveNewGame(
+    createTestGame({ gameMode: 'standard', gameState: state, id: gameId }),
+  );
 
   // The game is stored, and nothing else has happened.
   return ports;
@@ -60,7 +47,14 @@ describe('processEvent function', () => {
     // learns of an event the game never took.
     await expect(
       ports.gameStorage.getGame(gameId, 'standard'),
-    ).resolves.toStrictEqual({ data: gameWith(state), result: true });
+    ).resolves.toStrictEqual({
+      data: createTestGame({
+        gameMode: 'standard',
+        gameState: state,
+        id: gameId,
+      }),
+      result: true,
+    });
   });
 
   it('refuses when the game it would record on is not stored', async () => {

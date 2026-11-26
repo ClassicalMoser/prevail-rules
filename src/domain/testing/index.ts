@@ -86,5 +86,11 @@ export {
   resolvingShootOrder,
 } from './scenario';
 
+// A stored game between two fixed players, around a state the spec chose.
+export { createTestGame } from './createTestGame';
+
+// A deployment the rules accept, for a game on a player's setup step.
+export { createLegalSetupUnitsEvent } from './createLegalSetupUnitsEvent';
+
 // A state for each game effect that reaches its procedure.
 export { procedureRegistryStateFactories } from './procedureRegistryStateFactories';

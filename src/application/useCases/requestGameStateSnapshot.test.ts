@@ -1,12 +1,12 @@
-import {
-  blackMiniStarterArmy,
-  tempCommandCards,
-  whiteMiniStarterArmy,
-} from '@sampleValues';
+import { tempCommandCards } from '@sampleValues';
 import type { EnginePorts } from '@application/ports';
 import { mathRandom } from '@application/infra';
 import type { BlackSeenGameState, Game } from '@game';
-import { createUnitWithPlacement, replaceBoard } from '@testing';
+import {
+  createTestGame,
+  createUnitWithPlacement,
+  replaceBoard,
+} from '@testing';
 
 import { createEmptyGameState } from '@factories';
 
@@ -30,11 +30,7 @@ function authoritativeGame(): Game {
     gameState,
     addUnitToBoard(gameState.boardState, unit),
   );
-  return {
-    blackArmy: blackMiniStarterArmy,
-    blackPlayer: '22222222-2222-4222-8222-222222222222',
-    events: [],
-    gameMode: 'mini',
+  const game = createTestGame({
     gameState: {
       ...gameState,
       cardState: {
@@ -57,10 +53,8 @@ function authoritativeGame(): Game {
         },
       },
     },
-    id: gameId,
-    whiteArmy: whiteMiniStarterArmy,
-    whitePlayer: '33333333-3333-4333-8333-333333333333',
-  };
+  });
+  return game;
 }
 
 function createPorts(
@@ -96,7 +90,7 @@ function projectAsBlackSeen(game: Game): BlackSeenGameState['cardState'] {
  * RequestGameStateSnapshot: the current game in one viewer's view, for client reconcile.
  */
 describe('requestGameStateSnapshot function', () => {
-  it('returns the authoritative state with both hands in view', async () => {
+  it('shows an authoritative viewer both hands as they are', async () => {
     // The stored game holds one card in each hand.
     const game = authoritativeGame();
     const ports = createPorts(
@@ -124,7 +118,8 @@ describe('requestGameStateSnapshot function', () => {
     ]);
   });
 
-  it('returns blackSeen projection including opponent units on the board', async () => {
+  it('shows Black its own hand and White’s face down, with every unit on the board in view', async () => {
+    // The stored game holds one card in each hand and a White unit on E-5.
     const game = authoritativeGame();
     const ports = createPorts(
       vi.fn().mockResolvedValue({ data: game, result: true as const }),
@@ -141,17 +136,20 @@ describe('requestGameStateSnapshot function', () => {
     if (!result.result) {
       throw new Error('expected success');
     }
+    // Black reads its own card, and White's is face down.
     expect(result.data.cardState.visibility).toBe('blackSeen');
     expect(result.data.cardState.black.inHand).toStrictEqual([
       tempCommandCards[0],
     ]);
     expect(result.data.cardState.white.inHand).toStrictEqual(['hidden']);
+    // Units stand in the open: the White unit is there for Black to see.
     expect(result.data.boardState.board['E-5']?.unitPresence).toStrictEqual(
       game.gameState.boardState.board['E-5']?.unitPresence,
     );
   });
 
-  it('returns a spectator projection with both hands hidden and units on the board', async () => {
+  it('shows a spectator both hands face down, with every unit on the board in view', async () => {
+    // The stored game holds one card in each hand and a White unit on E-5.
     const game = authoritativeGame();
     const ports = createPorts(
       vi.fn().mockResolvedValue({ data: game, result: true as const }),
@@ -168,6 +166,7 @@ describe('requestGameStateSnapshot function', () => {
     if (!result.result) {
       throw new Error('expected success');
     }
+    // A spectator holds no seat, so neither hand is readable.
     expect(result.data.cardState.visibility).toBe('spectator');
     expect(result.data.cardState.black.inHand).toStrictEqual(['hidden']);
     expect(result.data.cardState.white.inHand).toStrictEqual(['hidden']);
@@ -193,12 +192,13 @@ describe('requestGameStateSnapshot function', () => {
     });
   });
 
-  it('returns failure when storage answers with no game', async () => {
+  it('answers gameNotFound when storage holds no game under the id', async () => {
     // Storage answers, and holds no game under this id.
     const ports = createPorts(
       vi.fn().mockResolvedValue({ data: undefined, result: true }),
     );
 
+    // No snapshot is projected, and the caller is told the id is unknown.
     await expect(
       requestGameStateSnapshot(gameId, 'mini', 'whiteSeen', ports),
     ).resolves.toStrictEqual({
@@ -208,10 +208,11 @@ describe('requestGameStateSnapshot function', () => {
     });
   });
 
-  it('returns failure when storage does not answer at all', async () => {
+  it('answers gameNotFound when storage gives no answer at all', async () => {
     // A port is allowed to hand back nothing for an id it has never seen.
     const ports = createPorts(vi.fn());
 
+    // Silence is read as the same absence as an empty answer.
     await expect(
       requestGameStateSnapshot(gameId, 'mini', 'whiteSeen', ports),
     ).resolves.toStrictEqual({
