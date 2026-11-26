@@ -1,2 +1,2 @@
-export { parseLegalGameForMode } from './parseLegalGame';
+export { parseLegalGameForMode } from './parseLegalGameForMode';
 export { storageFailure } from './storageFailure';

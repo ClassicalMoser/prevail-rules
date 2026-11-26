@@ -48,11 +48,12 @@ export function createGameRunner(ports: EnginePorts): GameRunner {
   ): Promise<RunnerResponse<ProjectedGame>> =>
     requestGameRecordFunction(gameId, gameMode, visibility, ports);
 
-  return {
+  const runner: GameRunner = {
     advanceUntilPlayerChoice,
     handlePlayerChoiceSubmission,
     requestGameRecord,
     requestGameStateSnapshot,
     startNewGame,
   };
+  return runner;
 }

@@ -21,6 +21,9 @@ export async function getGameState(
   if (!game.result) {
     return game;
   }
-  const state = { data: game.data.gameState, result: true as const };
+  const state: RunnerResponse<AuthoritativeGameState> = {
+    data: game.data.gameState,
+    result: true,
+  };
   return state;
 }

@@ -38,8 +38,9 @@ export async function requestGameRecord(
   const projected = projectGameForVisibility(game.data, visibility);
 
   // The record, in the viewer's view.
-  return {
+  const record: RunnerResponse<ProjectedGame> = {
     data: projected,
     result: true,
   };
+  return record;
 }

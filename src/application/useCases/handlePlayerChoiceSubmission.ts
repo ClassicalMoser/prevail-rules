@@ -27,8 +27,6 @@ export async function handlePlayerChoiceSubmission(
   if (!advanceResult.result) {
     return advanceResult;
   }
-  return {
-    data: undefined,
-    result: true,
-  };
+  const handled: RunnerResponse<void> = { data: undefined, result: true };
+  return handled;
 }

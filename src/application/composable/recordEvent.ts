@@ -49,8 +49,6 @@ export async function recordEvent(
   notifySubscribers(change, gameStateSubscribers);
 
   // The event is recorded.
-  return {
-    data: undefined,
-    result: true,
-  };
+  const recorded: RunnerResponse<void> = { data: undefined, result: true };
+  return recorded;
 }

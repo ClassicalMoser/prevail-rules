@@ -20,18 +20,21 @@ export function parseLegalGameForMode(
 ): RunnerResponse<Game> {
   const parsed = legalGameSchema.safeParse(data);
   if (!parsed.success) {
-    return {
+    const illegal: RunnerResponse<Game> = {
       errorReason: `Not a legal game: ${z.prettifyError(parsed.error)}`,
       failure: 'illegalGame',
       result: false,
     };
+    return illegal;
   }
   if (parsed.data.gameMode !== gameMode) {
-    return {
+    const otherMode: RunnerResponse<Game> = {
       errorReason: `Game mode mismatch: expected ${gameMode}, got ${parsed.data.gameMode}`,
       failure: 'gameModeMismatch',
       result: false,
     };
+    return otherMode;
   }
-  return { data: parsed.data, result: true };
+  const legal: RunnerResponse<Game> = { data: parsed.data, result: true };
+  return legal;
 }

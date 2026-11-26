@@ -42,8 +42,9 @@ export async function requestGameStateSnapshot(
   );
 
   // The current state, in the viewer's view.
-  return {
+  const snapshot: RunnerResponse<GameState> = {
     data: projected,
     result: true,
   };
+  return snapshot;
 }

@@ -34,5 +34,12 @@ export async function processPlayerChoice(
     return refused;
   }
 
-  return processEvent(gameId, gameMode, playerChoice, gameState, ports);
+  const processed = await processEvent(
+    gameId,
+    gameMode,
+    playerChoice,
+    gameState,
+    ports,
+  );
+  return processed;
 }

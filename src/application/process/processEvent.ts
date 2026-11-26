@@ -34,8 +34,6 @@ export async function processEvent<S extends GameState>(
   }
 
   // If everything succeeded, return the new game state
-  return {
-    data: newGameState,
-    result: true,
-  };
+  const processed: RunnerResponse<S> = { data: newGameState, result: true };
+  return processed;
 }

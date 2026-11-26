@@ -8,7 +8,7 @@ import {
 import { throwIfUndefined } from '@utils';
 import { mathRandom } from '@application/infra';
 
-import { parseLegalGameForMode } from '../utils/parseLegalGame';
+import { parseLegalGameForMode } from '../utils/parseLegalGameForMode';
 import { startNewGame } from './startNewGame';
 import { getExpectedEvent } from '@expected';
 import type { Game } from '@game';

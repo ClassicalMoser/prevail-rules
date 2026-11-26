@@ -56,8 +56,6 @@ export async function advanceEffects(
     // A game that has just ended owes nothing more, and the loop stops.
     expectedEvent = findExpectedEvent(currentGameState);
   }
-  return {
-    data: undefined,
-    result: true,
-  };
+  const advanced: RunnerResponse<void> = { data: undefined, result: true };
+  return advanced;
 }

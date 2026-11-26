@@ -25,7 +25,6 @@ import { parseLegalGameForMode, storageFailure } from '@application/utils';
  * @param ports - The process-level dependency context
  * @returns Success once the game is saved, or the reason it was not; a subscriber that fails is told through its `onError`
  */
-
 export const startNewGame = async (
   gameMode: GameModeName,
   newGame: NewGame,
@@ -67,8 +66,6 @@ export const startNewGame = async (
   notifySubscribers(change, ports.gameStateSubscribers);
 
   // The game has started.
-  return {
-    data: undefined,
-    result: true,
-  };
+  const started: RunnerResponse<void> = { data: undefined, result: true };
+  return started;
 };
