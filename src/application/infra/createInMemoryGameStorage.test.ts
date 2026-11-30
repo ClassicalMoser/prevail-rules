@@ -30,7 +30,12 @@ describe('createInMemoryGameStorage function', () => {
 
   it('reads back a saved game', async () => {
     const storage = createInMemoryGameStorage();
-    await storage.saveNewGame(game);
+
+    // Saving answers success, with nothing to hand back.
+    await expect(storage.saveNewGame(game)).resolves.toStrictEqual({
+      data: undefined,
+      result: true,
+    });
 
     // The same game comes back, players and armies included.
     await expect(storage.getGame(game.id, 'mini')).resolves.toStrictEqual({
