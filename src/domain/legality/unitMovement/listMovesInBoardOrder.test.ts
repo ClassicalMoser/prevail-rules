@@ -48,4 +48,26 @@ describe('listMovesInBoardOrder function', () => {
       listMovesInBoardOrder(board, moves).map((move) => move.placement.facing),
     ).toStrictEqual(['north', 'south', 'northWest']);
   });
+
+  it('lists a row before a column, however far along the row the space is', () => {
+    // B-5 lies in an earlier row than E-1, though further along its row.
+    const moves = [ending('E-1', 'north'), ending('B-5', 'north')];
+    expect(
+      listMovesInBoardOrder(board, moves).map((move) => move.placement),
+    ).toStrictEqual([
+      { coordinate: 'B-5', facing: 'north' },
+      { coordinate: 'E-1', facing: 'north' },
+    ]);
+  });
+
+  it('lists the space before the facing, so a diagonal on an earlier space still comes first', () => {
+    // B-1 facing a diagonal against B-2 facing straight north.
+    const moves = [ending('B-2', 'north'), ending('B-1', 'northWest')];
+    expect(
+      listMovesInBoardOrder(board, moves).map((move) => move.placement),
+    ).toStrictEqual([
+      { coordinate: 'B-1', facing: 'northWest' },
+      { coordinate: 'B-2', facing: 'north' },
+    ]);
+  });
 });

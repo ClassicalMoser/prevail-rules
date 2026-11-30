@@ -268,6 +268,21 @@ describe('eachUnitPresentOnce function', () => {
     });
   });
 
+  it('refuses a unit neither on the board nor routed, though others have routed', () => {
+    // Black's Velites has routed and White's first stands; White's second
+    // Velites is nowhere.
+    const board = createBoardWithUnits([placed(whiteVelites1, 'E-5', 'north')]);
+    const routed = new Set([blackVelites1]);
+
+    const validation = eachUnitPresentOnce(whiteArmy, blackArmy, board, routed);
+
+    // Accounting for the routed piece does not excuse the one still missing.
+    expect(validation).toStrictEqual({
+      errorReason: 'One or more units missing from game state',
+      result: false,
+    });
+  });
+
   it('refuses a routed unit its army never brought', () => {
     // Every unit both armies brought stands on the board, and a third White
     // Velites is recorded as routed.

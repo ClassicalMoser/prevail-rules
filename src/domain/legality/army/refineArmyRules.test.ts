@@ -74,6 +74,7 @@ describe('refineArmyRules function', () => {
 
     expect(result.error?.issues).toMatchObject([
       {
+        code: 'custom',
         message: 'Count must be less than or equal to unit type limit.',
         path: ['units', 0, 'count'],
       },
@@ -94,6 +95,7 @@ describe('refineArmyRules function', () => {
 
     expect(result.error?.issues).toMatchObject([
       {
+        code: 'custom',
         message: 'An army cannot duplicate unit types.',
         path: ['units', 1, 'unitType'],
       },
@@ -112,6 +114,7 @@ describe('refineArmyRules function', () => {
 
     expect(result.error?.issues).toMatchObject([
       {
+        code: 'custom',
         message: 'An army cannot duplicate command cards.',
         path: ['commandCards', 1],
       },
@@ -163,6 +166,7 @@ describe('legalArmySchema schema', () => {
 
     expect(result.error?.issues).toMatchObject([
       {
+        code: 'custom',
         message: 'Count must be less than or equal to unit type limit.',
         path: ['units', 0, 'count'],
       },

@@ -53,6 +53,7 @@ describe('refineGameStateIndex function', () => {
     // The issue names the unit, both places, and points at its entry.
     expect(result.error?.issues).toMatchObject([
       {
+        code: 'custom',
         message: `The index puts unit ${key} at E-6, but the record has it at E-5.`,
         path: ['index', 'units', key],
       },
@@ -75,6 +76,7 @@ describe('refineGameStateIndex function', () => {
     // The stray entry is the issue, and it is named.
     expect(result.error?.issues).toMatchObject([
       {
+        code: 'custom',
         message: `The index puts unit ${ghost} at reserved, but the record has it nowhere.`,
         path: ['index', 'units', ghost],
       },
@@ -90,6 +92,7 @@ describe('refineGameStateIndex function', () => {
     // The missing entry is the issue: the index puts the unit nowhere.
     expect(result.error?.issues).toMatchObject([
       {
+        code: 'custom',
         message: `The index puts unit ${key} at nowhere, but the record has it at E-5.`,
         path: ['index', 'units', key],
       },
@@ -111,6 +114,7 @@ describe('refineGameStateIndex function', () => {
     // The issue names the commander, both places, and points at its entry.
     expect(result.error?.issues).toMatchObject([
       {
+        code: 'custom',
         message:
           'The index puts the white commander at lost, but the record has it at E-6.',
         path: ['index', 'commanders', 'white'],
@@ -132,6 +136,7 @@ describe('refineGameStateIndex function', () => {
     // The issue names the unit and points at the reserve and the board alike.
     expect(result.error?.issues).toMatchObject([
       {
+        code: 'custom',
         message: `Unit ${key} is held in more than one place: reserved, E-5.`,
         path: ['index', 'units', key],
       },
@@ -148,6 +153,7 @@ describe('refineGameStateIndex function', () => {
     // The issue names the commander and both places.
     expect(result.error?.issues).toMatchObject([
       {
+        code: 'custom',
         message:
           'The white commander is held in more than one place: lost, E-6.',
         path: ['index', 'commanders', 'white'],

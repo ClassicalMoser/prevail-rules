@@ -66,6 +66,42 @@ describe('isValidMovePath function', () => {
     });
   });
 
+  it("a path ending on a friend's space may not stop there, and names every way to go on", () => {
+    // A black unit on E-5 facing north with Speed 2 and Flexibility 4, and a
+    // friend of Flexibility 4 on D-5 ahead: their sum is enough to pass
+    // through it (§5.4.2).
+    const withFriendAhead = createGameState([
+      {
+        coord: 'E-5',
+        facing: 'north',
+        flexibility: 4,
+        player: 'black',
+        speed: 2,
+      },
+      {
+        coord: 'D-5',
+        facing: 'north',
+        flexibility: 4,
+        player: 'black',
+        speed: 2,
+      },
+    ]);
+    const unit = getSingleUnitWithPlacementAtCoordinate(
+      withFriendAhead.boardState,
+      'E-5',
+    );
+
+    // A unit may only pass through a friend's space (§5.3), so a path that
+    // ends there is refused, naming each move that could carry it on.
+    expect(
+      isValidMovePath(withFriendAhead, unit, ['step'], 'advance'),
+    ).toStrictEqual({
+      errorReason:
+        'The move may not stop there; it may go on with turnLeft or turnRight or turnAbout or step',
+      result: false,
+    });
+  });
+
   describe('closing on an enemy from the front', () => {
     // A black attacker on E-4 facing northEast; a white defender on D-5
     // facing south, so E-4 is one of its corner front spaces.

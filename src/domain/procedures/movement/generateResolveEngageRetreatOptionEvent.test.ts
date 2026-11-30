@@ -312,4 +312,20 @@ describe('generateResolveEngageRetreatOptionEvent function', () => {
       new Error('No defender stands in the engaged space'),
     );
   });
+
+  it('throws when the move has not been written, so there is no engaged space to look in', () => {
+    // A front engagement under way on a move whose end space is not yet
+    // written: an engagement starts only from a written move, so this is a
+    // fault upstream.
+    const empty = createEmptyGameState('standard');
+    const movement = createMovementResolutionState(empty, {
+      engagementState: createFrontEngagementState(),
+      targetPlacement: 'pending',
+    });
+    const state = createGameStateResolvingCommand(movement, empty);
+
+    expect(() => generateResolveEngageRetreatOptionEvent(state)).toThrow(
+      'The move has not been written yet',
+    );
+  });
 });

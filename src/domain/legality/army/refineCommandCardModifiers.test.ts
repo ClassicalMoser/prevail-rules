@@ -27,12 +27,26 @@ describe('refineCommandCardModifiers function', () => {
     expect(cardRules.safeParse(card).success).toBe(true);
   });
 
+  it('accepts a round effect that raises two different stats', () => {
+    // The round effect raises Attack and Speed, each once: two modifiers are
+    // not a repeat unless they name the same stat.
+    const card = createTestCard({
+      roundEffectModifiers: [
+        { type: 'attack', value: 1 },
+        { type: 'speed', value: 1 },
+      ],
+    });
+
+    expect(cardRules.safeParse(card).success).toBe(true);
+  });
+
   it('refuses a card committed for the same stat twice', () => {
     // Attack listed twice among the stats the card may be committed for.
     const card = createTestCard({ modifiers: ['attack', 'attack'] });
 
     expect(cardRules.safeParse(card).error?.issues).toMatchObject([
       {
+        code: 'custom',
         message: 'A card cannot name a stat twice in one list.',
         path: ['modifiers', 1],
       },

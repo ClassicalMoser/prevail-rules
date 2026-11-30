@@ -73,6 +73,7 @@ describe('refineArmyComposition function', () => {
     // Mini allows four types, and the issue points at the units.
     expect(result.error?.issues).toMatchObject([
       {
+        code: 'custom',
         message: 'Mini armies may include at most 4 different unit types.',
         path: ['units'],
       },
@@ -96,7 +97,11 @@ describe('refineArmyComposition function', () => {
 
     // The cost is the whole list's, so the issue points at the army itself.
     expect(result.error?.issues).toMatchObject([
-      { message: 'Mini armies cannot cost more than 200.', path: [] },
+      {
+        code: 'custom',
+        message: 'Mini armies cannot cost more than 200.',
+        path: [],
+      },
     ]);
   });
 
@@ -117,6 +122,7 @@ describe('refineArmyComposition function', () => {
     // The Morale is the units', so the issue points at them.
     expect(result.error?.issues).toMatchObject([
       {
+        code: 'custom',
         message: 'Mini armies must have a total morale value of 10 or greater.',
         path: ['units'],
       },
@@ -137,6 +143,7 @@ describe('refineArmyComposition function', () => {
     // The spread is the cards', so the issue points at them.
     expect(result.error?.issues).toMatchObject([
       {
+        code: 'custom',
         message:
           'Mini armies must have exactly 2 command cards for each initiative.',
         path: ['commandCards'],

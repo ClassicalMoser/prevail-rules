@@ -29,6 +29,7 @@ describe('refineGameModeBoardSize function', () => {
 
     expect(result.error?.issues).toMatchObject([
       {
+        code: 'custom',
         message: 'gameMode epic requires board size large, got standard.',
         path: ['gameState', 'boardState', 'boardType'],
       },

@@ -88,6 +88,25 @@ describe('areRestrictionsEqual function', () => {
     });
   });
 
+  it('fails when a trait and a unit type carry the same name', () => {
+    // A trait filter and a unit-type filter are different restrictions even
+    // when the word each lists is the same word: "skirmisher" the trait
+    // reaches every unit holding it, "skirmisher" the unit type only that
+    // type. Comparing the lists alone would call them equal.
+    const restrictions1: Restrictions = {
+      inspirationRangeRestriction: 1,
+      restrictionType: 'trait',
+      traitRestrictions: ['skirmisher'],
+    };
+    const restrictions2: Restrictions = {
+      inspirationRangeRestriction: 1,
+      restrictionType: 'unitType',
+      unitRestrictions: ['skirmisher'],
+    };
+
+    expect(areRestrictionsEqual(restrictions1, restrictions2)).toBe(false);
+  });
+
   describe('trait restrictions', () => {
     it('holds for the same traits in either order', () => {
       // A unit must have every listed trait, so the order they are printed

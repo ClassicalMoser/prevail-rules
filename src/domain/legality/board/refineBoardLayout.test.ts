@@ -31,6 +31,7 @@ describe('refineBoardLayout function', () => {
 
     expect(result.error?.issues).toMatchObject([
       {
+        code: 'custom',
         message: 'Missing coordinate H-12 for small board.',
         path: ['board', 'H-12'],
       },
@@ -49,6 +50,7 @@ describe('refineBoardLayout function', () => {
 
     expect(result.error?.issues).toMatchObject([
       {
+        code: 'custom',
         message: 'Unexpected coordinate X-36 for small board.',
         path: ['board', 'X-36'],
       },
@@ -69,5 +71,34 @@ describe('refineBoardLayout function', () => {
     expect(result.error?.issues).toMatchObject([
       { path: ['gameState', 'boardState', 'board', 'H-12'] },
     ]);
+  });
+
+  it('answers whether the board is laid out, so later checks may look its spaces up', () => {
+    // The answer is recorded as the check runs, since a refinement itself
+    // returns nothing.
+    const answers: boolean[] = [];
+    const recording = z.custom<Board>().superRefine((board, ctx) => {
+      answers.push(refineBoardLayout(board, ctx));
+    });
+    // A small board laid out as it should be, then the same with H-12 gone,
+    // then the same with a space from a large board added.
+    const { 'H-12': _farCorner, ...withoutFarCorner } =
+      createEmptySmallBoard().board;
+    const missingSpace: Board = { board: withoutFarCorner, boardType: 'small' };
+    const extraSpace: Board = {
+      board: {
+        ...createEmptySmallBoard().board,
+        'X-36': createEmptyLargeBoard().board['X-36'],
+      },
+      boardType: 'small',
+    };
+
+    recording.safeParse(createEmptySmallBoard());
+    recording.safeParse(missingSpace);
+    recording.safeParse(extraSpace);
+
+    // Only the first is laid out; a missing space and an extra one each
+    // leave the board unreadable by coordinate.
+    expect(answers).toStrictEqual([true, false, false]);
   });
 });

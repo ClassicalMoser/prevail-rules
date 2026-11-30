@@ -146,4 +146,17 @@ describe('applyRevealCardsEvent function', () => {
       applyRevealCardsEvent(revealOf(blackCard, whiteCard), halfChosen),
     ).toThrow('Player has no card awaiting play');
   });
+
+  it('refuses a reveal out of its phase as that, even when no card is laid down', () => {
+    // The commanders are moving and neither side has a card laid down.
+    const moving = updatePhaseState(
+      withCardsLaidDown(null, null),
+      createMoveCommandersPhaseState(),
+    );
+
+    // The phase is refused first, before any card is looked for (§4.1.2).
+    expect(() =>
+      applyRevealCardsEvent(revealOf(blackCard, whiteCard), moving),
+    ).toThrow('Expected playCards phase, got moveCommanders');
+  });
 });

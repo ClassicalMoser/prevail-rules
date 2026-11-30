@@ -429,6 +429,34 @@ describe('getLineRefusalReason function', () => {
     ).toBe('A line is at most 8 units; these ends span 9');
   });
 
+  it('counts the span of ends that stand part way along a longer rank', () => {
+    // A rank of ten, E-1 to E-10; the ends are E-2 and E-10, so the line
+    // starts a unit in from the rank's own end.
+    const coordinates: Coordinate[] = [
+      'E-1',
+      'E-2',
+      'E-3',
+      'E-4',
+      'E-5',
+      'E-6',
+      'E-7',
+      'E-8',
+      'E-9',
+      'E-10',
+    ];
+    const { board, unitAt } = createBoardWithFacingRow({ coordinates });
+    const state = createGameStateWithBoard(board);
+
+    // The line takes in E-2 through E-10, nine units, one over the eight a
+    // line may hold (§4.3.5).
+    expect(
+      getLineRefusalReason(unlimitedLineCommand, 'black', state, [
+        unitAt('E-2').unit,
+        unitAt('E-10').unit,
+      ]),
+    ).toBe('A line is at most 8 units; these ends span 9');
+  });
+
   it('names the inspiration range when the ends are a whole line of eight beyond the commander’s reach', () => {
     // A rank of eight, E-1 to E-8, with the commander far off on A-1.
     const coordinates: Coordinate[] = [

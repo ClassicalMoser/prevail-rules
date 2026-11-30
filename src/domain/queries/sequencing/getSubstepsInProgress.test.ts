@@ -3,7 +3,7 @@ import type {
   EngagementResolutionState,
   GameState,
 } from '@game';
-import { createEmptyGameState } from '@factories';
+import { createAttackApplyState, createEmptyGameState } from '@factories';
 import {
   createAttackApplyStateWithNothingDue,
   createAttackApplyStateWithRetreat,
@@ -312,6 +312,31 @@ describe('getSubstepsInProgress function', () => {
     expect(
       getSubstepsInProgress(createGameStateResolvingMelee(melee)),
     ).toStrictEqual([melee, whiteApply, whiteApply.retreatState]);
+  });
+
+  it("stands at the first player's unit's reverse to open while the second player's unit has nothing due", () => {
+    // White holds the initiative, so black's unit took the first blow. It
+    // reached no threshold, but white's unit was hit to reverse, and that
+    // reverse has still to open (§7.5.2).
+    const empty = createEmptyGameState('standard');
+    const whiteUnit = createUnitWithPlacement({ playerSide: 'white' });
+    const blackUnit = createUnitWithPlacement({ playerSide: 'black' });
+    const whiteApply = createAttackApplyState(whiteUnit.unit, {
+      unitRetreated: false,
+      unitReversed: true,
+      unitRouted: false,
+    });
+    const blackApply = createAttackApplyStateWithNothingDue(blackUnit.unit);
+    const melee = createMeleeResolutionState(empty, {
+      attackOnFirstPlayerApplyState: whiteApply,
+      attackOnSecondPlayerApplyState: blackApply,
+    });
+
+    // White's attack is where play stands, though black's comes first to be
+    // closed: a result still due outranks closing an attack with none.
+    expect(
+      getSubstepsInProgress(createGameStateResolvingMelee(melee)),
+    ).toStrictEqual([melee, whiteApply]);
   });
 
   it("closes the second player's unit's attack first once every result is carried out", () => {

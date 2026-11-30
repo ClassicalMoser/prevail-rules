@@ -90,7 +90,9 @@ describe('applyUnitsLostSupportAfterRally function', () => {
 
     // The rally records who lost their place, and the one rout that costs:
     // their Morale is summed and paid at once (§9.3.3).
+    // The rally is not over: it waits on that rout's Morale.
     expect(getRallyResolutionState(next, 'white')).toMatchObject({
+      completed: false,
       routState: {
         cardsChosen: false,
         completed: false,
