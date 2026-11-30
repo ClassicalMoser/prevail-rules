@@ -40,6 +40,9 @@ export function isValidRangedAttackSupporters(
   );
 
   // The supporters accepted so far, so a second naming of one is caught.
+  // The list begins empty. A stand-in entry would be no piece of any side,
+  // so it would match no supporter and a mutant filling the list is
+  // equivalent.
   const named: UnitInstance[] = [];
 
   for (const supporter of supporters) {

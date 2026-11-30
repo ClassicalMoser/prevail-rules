@@ -51,6 +51,9 @@ export function generateResolveRetreatEvent(
   // answers only with a settled path; this says so to the type as well.
   // Nothing reaches the throw: `findRetreatAwaitingMove` passes over a
   // retreat whose path is still pending.
+  // TODO(composition): unreachable from play or from a spec, so the message
+  // below is pinned by no case. Settle by having `findRetreatAwaitingMove`
+  // hand back the settled path with the retreat, and drop this guard.
   const path = throwIfPending(
     retreatState.chosenRetreatPath,
     'No retreat has been chosen yet',

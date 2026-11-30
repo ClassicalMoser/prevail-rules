@@ -15,6 +15,9 @@ export function findMeleeResolutionState(
 ): MeleeResolutionState | undefined {
   const phaseState = state.currentRoundState.currentPhaseState;
   // Melees are fought only in Phase 4.
+  // Every other phase, and setup's `'none'`, holds no melee slot, so reading it
+  // below would answer `undefined` all the same. A mutant weakening or
+  // removing this check is equivalent.
   if (isNone(phaseState) || phaseState.phase !== 'resolveMelee') {
     return undefined;
   }

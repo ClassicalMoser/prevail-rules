@@ -59,6 +59,9 @@ export function findLegalMoveDeltas(
   if (position.closing !== undefined) {
     const owed: LegalMoveDeltas = {
       mayStop: position.closing.length === 0,
+      // The closing moves are at most the one squaring turn, so taking the
+      // first of them is taking all of them, and a mutant offering the whole
+      // list is equivalent.
       next: position.closing.slice(0, 1),
     };
     return owed;

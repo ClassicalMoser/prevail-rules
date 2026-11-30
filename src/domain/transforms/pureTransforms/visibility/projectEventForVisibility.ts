@@ -23,6 +23,9 @@ export function projectEventForVisibility(
   // This test also narrows the event to a player choice, which is what lets
   // `event.player` be read below; at run time a game effect would reach the
   // `default` branch and pass through just the same.
+  // So this whole branch changes nothing a reader can see (the event is
+  // returned whole either way), and a mutant removing it, or changing its
+  // test, is equivalent.
   if (event.eventType === 'gameEffect') {
     // Game effects never need redaction.
     // Nothing a game effect carries is secret: the cards it names were
@@ -32,6 +35,7 @@ export function projectEventForVisibility(
 
   // No player is `'spectator'`, so the first test only says in words what
   // the second already ensures.
+  // A mutant dropping or changing that first test is equivalent.
   if (observer !== 'spectator' && event.player === observer) {
     // The acting seat already sees this event. A spectator is neither seat.
     // Its own choice, card and all.

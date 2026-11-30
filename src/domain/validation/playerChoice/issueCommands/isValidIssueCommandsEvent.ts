@@ -38,7 +38,7 @@ function isSameLine(
     ordered.length === submitted.length &&
     ordered.every((unit, index) => {
       // The lengths already match, so `listed` is always there; the check
-      // only satisfies the type.
+      // only satisfies the type. A mutant dropping the check is equivalent.
       const listed = submitted[index];
       return listed !== undefined && isSameUnitInstance(unit, listed);
     });

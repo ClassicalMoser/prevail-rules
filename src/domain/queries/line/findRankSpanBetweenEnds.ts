@@ -53,6 +53,10 @@ export function findRankSpanBetweenEnds(
   // Where each end stands in that rank. A second end outside it is beyond a
   // gap, an enemy, a unit that may not join, or not in this rank at all.
   // The rank was drawn from the first end, so it always holds it.
+  // TODO(composition): the message can never be thrown, so no case pins it:
+  // `getLineSegmentContainingUnit` starts its rank with the unit it is given.
+  // Settle by having it say so in its type (a rank with its origin named), so
+  // this lookup needs no refusal.
   const oneIndex = throwIfUndefined(
     findUnitIndex(rank, oneEnd),
     'A rank holds the unit it was drawn from',

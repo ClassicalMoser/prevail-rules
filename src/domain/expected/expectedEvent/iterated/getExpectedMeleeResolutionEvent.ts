@@ -58,6 +58,8 @@ export function getExpectedMeleeResolutionEvent(
   // written by the one effect. A melee never has one written and the other
   // waiting; checking either would do, and both are checked so that a
   // half-written melee is not taken for a fought one.
+  // Since the two are never apart, `||` and `&&` answer alike here, so a
+  // mutant swapping them is equivalent.
   // TODO(composition): "both melee applies are written" is spelled out here,
   // in getAttackApplyToClose and in findNextMeleeAttackApplyToClose (as fewer
   // than two applies in resolution order). One query in @queries

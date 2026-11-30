@@ -161,6 +161,8 @@ export interface LegalPlayerChoiceOptionsByChoice {
  * Every choice a player can be asked for has its options in the map, and the
  * map offers no choice that does not exist.
  */
+// The `true` is only there to give the type check something to hold. Nothing
+// reads it, so a mutant flipping it to `false` is equivalent.
 const _everyChoiceOffered: AssertExact<
   keyof LegalPlayerChoiceOptionsByChoice,
   PlayerChoiceType

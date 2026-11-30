@@ -38,6 +38,10 @@ export function isValidMovePath(
   // What may follow a run of moves already accepted. Every run the walk
   // asks about was enumerated move by move, so it is always a legal start,
   // and the throw below cannot be reached from a submitted path.
+  // TODO(composition): the message cannot be reached, so no spec pins it.
+  // Settled by `findLegalMoveDeltas` answering every run the walk asks about
+  // (a type that cannot be `undefined` for an enumerated run), so the throw
+  // goes.
   const optionsAfter = (soFar: readonly MoveDelta[]): LegalMoveDeltas =>
     throwIfUndefined(
       findLegalMoveDeltas(

@@ -80,6 +80,8 @@ export function canEngageEnemy(
   // (Were this test dropped, a step from a space that is not a neighbour
   // would still be refused: `getEngagementEndFacing` finds no squaring for
   // it.)
+  // The parenthesis above says why: a mutant making this test always true is
+  // equivalent, as a step from anywhere but the front still finds no squaring.
   if (approach === 'front') {
     const squaring = getEngagementEndFacing(
       board,
@@ -90,6 +92,7 @@ export function canEngageEnemy(
     // neighbouring space were both settled above; the test is for the type.
     // A square approach costs nothing; an oblique one needs a point left.
     const canSquareUp =
+      // Never absent, so a mutant dropping the `undefined` test is equivalent.
       squaring !== undefined &&
       (squaring.squaringTurn === null || remainingFlexibility > 0);
     return canSquareUp;

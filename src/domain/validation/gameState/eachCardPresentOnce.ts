@@ -67,6 +67,9 @@ export function eachCardPresentOnce(
       // Track cards that have been seen in this player's state
       // An army holds no card twice (§3.1.5), so a card met a second time in
       // the same side's places is one card recorded in two places.
+      // The list begins empty. A stand-in entry would carry no card id, and a
+      // card is matched by its id alone, so it would match no card and a
+      // mutant filling the list is equivalent.
       const seenInPlayerState: CommandCard[] = [];
 
       // Helper to find and remove expected card by ID
@@ -214,6 +217,9 @@ export function eachCardPresentOnce(
       whiteStartingHand,
       cardState.white,
     );
+    // A valid answer is the same `{ result: true }` as the one returned
+    // below, so a mutant that returns White's answer whichever it is gives
+    // the same verdict and is equivalent.
     if (!whitePlayerValid.result) {
       return whitePlayerValid;
     }

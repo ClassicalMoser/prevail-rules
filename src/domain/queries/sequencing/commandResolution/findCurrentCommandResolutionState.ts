@@ -19,6 +19,9 @@ export function findCurrentCommandResolutionState(
   // An order is carried out only in Phase 3.
   if (isNone(phaseState) || phaseState.phase !== 'issueCommands') {
     // Before the round begins, or in any other phase: no order to carry out.
+    // Without this return the read below would find no order slot on that
+    // phase and answer `undefined` all the same, so a mutant removing it is
+    // equivalent.
     return undefined;
   }
   // `'pending'` means no unit of the order has been named yet.

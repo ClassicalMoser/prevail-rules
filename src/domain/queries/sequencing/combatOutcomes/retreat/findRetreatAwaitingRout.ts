@@ -38,6 +38,10 @@ export function findRetreatAwaitingRout(
     const location = findRetreatLocation(state, player);
     // Nowhere to fall back to, and the rout that takes the retreat's place
     // (§9.1.6) is not yet written.
+    // The opener files a retreat's rout slot as pending only when it has no
+    // path (and as bypassed when it has one), so in any state play reaches the
+    // empty-paths test says nothing the pending-rout test does not, and a
+    // mutant removing it is equivalent.
     if (
       location !== undefined &&
       location.retreatState.legalRetreatPaths.length === 0 &&

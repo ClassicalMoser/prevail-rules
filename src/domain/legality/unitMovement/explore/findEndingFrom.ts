@@ -24,6 +24,9 @@ export function findEndingFrom(
   let found: MoveResult | undefined;
   walkMoveEndings(context, from, (ending) => {
     found = ending;
+    // Returning `false` would let the walk go on and keep the last ending
+    // instead of the first; callers ask only whether one exists, so a mutant
+    // doing so is equivalent.
     return true;
   });
 

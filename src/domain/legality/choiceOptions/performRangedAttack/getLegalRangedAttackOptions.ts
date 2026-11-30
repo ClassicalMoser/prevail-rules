@@ -101,6 +101,9 @@ export function getLegalRangedAttackSupporters(
   // Phase 3; being asked at any other time is the caller's mistake.
   // `getRemainingUnitsForPlayer` below throws the same; this states the gate
   // where the question is asked.
+  // `getRemainingUnitsForPlayer` below asks the same question and throws the
+  // same error before anything else is read, so a mutant removing this line is
+  // equivalent.
   getIssueCommandsPhaseState(gameState);
 
   // A supporter is one of the shooter's units ordered by this same Shoot

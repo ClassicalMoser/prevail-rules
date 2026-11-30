@@ -36,6 +36,9 @@ export function isValidSetupUnitsEvent(
 
   // The units and spaces taken by the placements so far, so a second use of
   // either is caught.
+  // Both lists begin empty. A stand-in entry would be no piece and no space
+  // of the board, so it would match no placement and a mutant filling either
+  // list is equivalent.
   const placedUnits: UnitInstance[] = [];
   const usedCoordinates: Coordinate[] = [];
   for (const placement of event.unitPlacements) {

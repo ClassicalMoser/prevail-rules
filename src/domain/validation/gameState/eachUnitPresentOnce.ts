@@ -64,6 +64,8 @@ export function eachUnitPresentOnce(
 
     // The pieces already met on the board, so a piece met a second time is
     // one piece recorded on two spaces.
+    // The list begins empty. A stand-in entry would be no piece of any side,
+    // so it would match no unit and a mutant filling the list is equivalent.
     const seenInGame: UnitInstance[] = [];
 
     // Helper to find and remove expected unit by value equality
@@ -185,6 +187,7 @@ export function eachUnitPresentOnce(
         return removeExpectedUnitResult;
       }
       // Nothing reads the list after the board, so this changes no answer.
+      // A mutant removing the push is therefore equivalent.
       seenInGame.push(unit);
     }
 

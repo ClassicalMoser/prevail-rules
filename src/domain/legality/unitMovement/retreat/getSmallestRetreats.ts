@@ -24,6 +24,8 @@ export function getSmallestRetreats(endings: Set<MoveResult>): MoveDelta[][] {
   // (Without this test the filter below would find nothing either; it is
   // here so the smallest has a first ending to start from.)
   const [first, ...rest] = all;
+  // A mutant emptying this guard is equivalent: with no endings the filter
+  // and the paths below come out empty as well.
   if (first === undefined) {
     const none: MoveDelta[][] = [];
     return none;

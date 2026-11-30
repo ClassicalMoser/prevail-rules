@@ -116,9 +116,14 @@ export function getLegalRangedAttackers<S extends GameState>(
     // `canUnitRangedAttackTarget` asks both again for each target; asking
     // here first passes over a unit that cannot shoot at all without looking
     // across the board for targets.
+    // `getLegalRangedAttackTargets` refuses an engaged shooter through
+    // `canUnitRangedAttackTarget`, which leaves such a unit with no target and
+    // so skipped below; a mutant emptying this guard is equivalent.
     if (!isUnengagedUnit(gameState, unitWithPlacement)) {
       continue;
     }
+    // A unit with no Range has no target in its arc, so it is skipped below
+    // anyway; a mutant emptying this guard is equivalent.
     if (getCurrentUnitStat(unit, 'range', gameState) <= 0) {
       continue;
     }

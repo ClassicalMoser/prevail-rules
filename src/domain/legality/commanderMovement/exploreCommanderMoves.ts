@@ -50,6 +50,8 @@ export function exploreCommanderMoves(
   // One ring per step, until the distance is spent or nowhere new is left.
   // Stopping on an empty ring only saves work: a step out from nowhere
   // reaches nothing, so the answer is the same either way.
+  // The `ring.length > 0` test is only that saving, so a mutant weakening it
+  // is equivalent.
   for (let step = 0; step < maxDistance && ring.length > 0; step++) {
     const nextRing: Coordinate[] = [];
 
@@ -66,6 +68,8 @@ export function exploreCommanderMoves(
         // one, so this way adds nothing.
         // Skipping it changes no answer, only how much is walked: going on
         // from it again would reach only what the shorter way reaches.
+        // Without this skip the walk still ends after `maxDistance` rings and
+        // adds the same spaces, so a mutant removing it is equivalent.
         if (legalMoves.has(to)) {
           continue;
         }

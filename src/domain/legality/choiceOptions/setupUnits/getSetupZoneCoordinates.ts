@@ -62,6 +62,11 @@ export function getSetupZoneCoordinates(
     for (let column = firstColumn; column < lastColumn; column++) {
       // The belt lies inside the board's rows and columns, so a missing
       // space is a fault in the bounds above, not an edge.
+      // TODO(composition): the message is unreachable. Every board size is
+      // deeper than the belt and wider than both trimmed edges, so no spec or
+      // game can ask for a position off the board. Settled by a lookup of the
+      // layout's coordinates by position that cannot miss, which drops this
+      // throw, or by the author confirming the throw stays as a guard.
       const coordinate = throwIfUndefined(
         findCoordinateAtPosition(board, { column, row }),
         `Setup zone position ${row},${column} is off the ${board.boardType} board`,

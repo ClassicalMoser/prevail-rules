@@ -11,6 +11,9 @@ function getFilterMembers(restrictions: Restrictions): readonly string[] {
   switch (restrictions.restrictionType) {
     // No filter names nothing.
     case 'none': {
+      // Only two restrictions of the `none` kind are ever compared by their
+      // filters (differing kinds are refused first), so both sides give this
+      // same list whatever it holds, and a mutant changing it is equivalent.
       const nothing: readonly string[] = [];
       return nothing;
     }

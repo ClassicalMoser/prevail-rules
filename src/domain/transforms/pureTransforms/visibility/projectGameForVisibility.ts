@@ -120,6 +120,9 @@ export function projectGameForVisibility(
     }
     case 'spectator': {
       // A spectator holds neither hand, so both chosen cards are face down.
+      // The observer's name here is only passed on to be told from a seat:
+      // no event's player is a spectator or any other string that is not a
+      // seat, so a mutant changing the name to one is equivalent.
       const spectator: SpectatorProjectedGame = {
         blackPlayer,
         events: game.events.map((event) =>

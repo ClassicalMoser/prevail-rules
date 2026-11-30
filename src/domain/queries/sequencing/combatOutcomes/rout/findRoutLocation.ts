@@ -108,6 +108,8 @@ function routInCurrentContext(
   player: PlayerSide,
 ): RoutSlotLocation | undefined {
   // Setup has no phase yet, and asking before the round starts is fair.
+  // Setup's `'none'` matches none of the phases below and falls through to the
+  // final `undefined`, so a mutant removing this check is equivalent.
   const phaseState = state.currentRoundState.currentPhaseState;
   if (isNone(phaseState)) {
     return undefined;

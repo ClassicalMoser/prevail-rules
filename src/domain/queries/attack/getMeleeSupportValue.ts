@@ -73,6 +73,8 @@ export function getMeleeSupportValue(
         potentialSupportUnits.push(friendlyUnit);
       } else {
         // Diagonal is blocked, skip
+        // Nothing follows in this pass of the loop, so the `continue` only
+        // says what happens anyway and a mutant removing it is equivalent.
         continue;
       }
     } else {

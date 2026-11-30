@@ -25,6 +25,10 @@ export function findWinnerFromUnpayableRoutDiscard(
 
   // `findRoutOwingDiscard` answers only a rout whose penalty is counted, so
   // the count is known; this insists on it rather than guarding twice.
+  // TODO(composition): the message can never be thrown, so no case pins it:
+  // `isAwaitingRoutDiscard` already refuses a rout whose count is pending.
+  // Settle by having that reader hand back the counted penalty with the rout,
+  // so no second check is needed here.
   const penalty = throwIfPending(
     routState.numberToDiscard,
     'A rout owing its discard has its penalty counted',

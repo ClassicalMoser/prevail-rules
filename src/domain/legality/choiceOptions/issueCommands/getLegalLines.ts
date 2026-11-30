@@ -200,6 +200,8 @@ export function listsWholeLine(
   const matchesInOrder = (ordered: readonly UnitInstance[]): boolean =>
     ordered.every((unit, index) => {
       const listed = units[index];
+      // The lengths match, so `listed` is always there and a mutant dropping
+      // the check is equivalent.
       return listed !== undefined && isSameUnitInstance(unit, listed);
     });
   const whole =

@@ -58,6 +58,12 @@ export function applyCommitToMovementEvent<S extends GameState>(
   // first; this asks the defender's first. They agree on every state play
   // reaches. Settle by one `@queries` reader naming the owed commitment, read
   // by both.
+  // TODO(composition): the stage test below is always true when this
+  // event is valid: the mover's commitment came first, so with a front
+  // engagement under way only the defender's is owed, and that is the stage
+  // `'defenderCommitting'`. No spec can tell the stage test from `true`
+  // without applying an event the rules do not allow. Settle with the reader
+  // of the owed commitment named in the mark above, and drop the stage test.
   const front = findFrontEngagementStateFromMovement(state);
   if (
     front !== undefined &&

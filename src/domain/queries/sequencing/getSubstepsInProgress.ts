@@ -231,6 +231,9 @@ export function getSubstepsInProgress(state: GameState): SubstepState[] {
   if (isActive(phaseState) && phaseState.phase === 'cleanup') {
     // Only a choose or resolve step belongs to a player's rally, and a rally
     // is there to follow only once that player has chosen to rally.
+    // No rally is open outside a rally step, so asking after one for a missing
+    // player would also find nothing in any state play reaches; the check
+    // spares that question, and a mutant removing it is equivalent.
     const rallyingPlayer = findRallyingPlayer(state);
     const rally =
       rallyingPlayer === undefined

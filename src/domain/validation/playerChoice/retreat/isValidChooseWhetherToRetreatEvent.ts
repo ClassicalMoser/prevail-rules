@@ -17,7 +17,10 @@ export function isValidChooseWhetherToRetreatEvent(
 
   // The answer is the defender's. Falling back is a "may", so both answers
   // are always offered (§1.2), and the comparison of the answer itself never
-  // refuses; only the player can be wrong.
+  // refuses; only the player can be wrong. Standing and falling back are
+  // both in the offer for the defender, so a mutant that ignores the answer,
+  // or turns the comparison round, still finds the defender's option and is
+  // equivalent.
   const isLegal = legalOptions.some(
     (option) =>
       option.player === event.player &&

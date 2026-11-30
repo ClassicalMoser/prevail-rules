@@ -90,6 +90,9 @@ export function canUnitRangedAttackTarget(
 
   // A unit with no Range cannot shoot at all (§7.4.1). Range is never below
   // zero (§7.1.4), so this is a unit whose Range is 0.
+  // A Range of 0 draws an arc of no spaces, so the target is never in it and
+  // the arc test below refuses it anyway; a mutant emptying this guard is
+  // equivalent.
   if (range <= 0) {
     return false;
   }

@@ -22,6 +22,8 @@ function throwInvalidCoordinate(board: Board, coordinate: Coordinate): never {
   if (parts.length !== 2) {
     throw new Error(`Invalid coordinate: ${coordinate}`);
   }
+  // Two parts were just checked, so both exist and the empty defaults only
+  // satisfy the compiler about indexing; a mutant changing them is equivalent.
   const [inputRow = '', inputColumn = ''] = parts;
 
   // A row only a larger board has. A row is this board's if its letter is

@@ -52,6 +52,9 @@ export function canMoveInto(
   // A space holds one unit (§2.2.1): a friend may be passed through, never
   // stopped on (§5.3). (`canEngageEnemy` would refuse a friend too; this
   // says the rule where it belongs.)
+  // A mutant emptying this guard is equivalent: an advance goes on to
+  // `canEngageEnemy`, which refuses a friend, and a retreat refuses any
+  // occupant below.
   if (isFriendlyUnit(spaceUnitPresence.unit, unitSide)) {
     return false;
   }

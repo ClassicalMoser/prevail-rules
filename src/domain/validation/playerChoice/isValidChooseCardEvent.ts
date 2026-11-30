@@ -50,6 +50,9 @@ export function isValidChooseCardEvent(
   const sameCard = isSameCardValue(legalOption.card, event.card);
   if (!sameCard.result) {
     // The reason names the first part of the card that was altered.
+    // A card that passes is the same `{ result: true }` returned below, so a
+    // mutant returning `sameCard` whichever it is gives the same verdict and
+    // is equivalent.
     return sameCard;
   }
 

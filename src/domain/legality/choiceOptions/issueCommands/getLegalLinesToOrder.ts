@@ -112,6 +112,9 @@ export function getLinesOrderRefusalReason(
   // are the ends that name it.
   const first = units.at(0);
   const last = units.at(-1);
+  // Both ends are missing together, only for an empty list, so testing either
+  // alone, or both, answers the same and a mutant weakening this test is
+  // equivalent.
   if (first === undefined || last === undefined) {
     return 'A line lists at least one unit';
   }

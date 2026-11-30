@@ -43,6 +43,10 @@ export function isValidCommitment(
 
     // A refusal matches only a refusal. A player may always decline (§8.3),
     // and the enumerator offers that as its own option.
+    // The `'none'` sentinel carries no card id, so were this branch skipped
+    // the id comparison below would still match two refusals and no refusal
+    // with a card. A mutant skipping the branch, or matching on `&&` in
+    // place of `||`, is therefore equivalent.
     if (isNone(option.committedCard) || isNone(event.committedCard)) {
       const bothRefuse =
         isNone(option.committedCard) && isNone(event.committedCard);
@@ -73,6 +77,8 @@ export function isValidCommitment(
   // The id names a card the player holds; what the event says that card is
   // must be what it is, since the commitment's stats are read from it.
   // A refusal names no card, so it has nothing more to check.
+  // A matched option and event are both refusals or both cards, so `||` in
+  // place of `&&` gives the same answer and is equivalent.
   if (isActive(legalOption.committedCard) && isActive(event.committedCard)) {
     const sameCard = isSameCardValue(
       legalOption.committedCard,
@@ -81,6 +87,9 @@ export function isValidCommitment(
     // A copy that differs from the card held in any part, such as one
     // claiming a stat the card does not name, is refused with the first part
     // that differs.
+    // A card that passes is the same `{ result: true }` returned below, so a
+    // mutant returning `sameCard` whichever it is gives the same verdict and
+    // is equivalent.
     if (!sameCard.result) {
       return sameCard;
     }

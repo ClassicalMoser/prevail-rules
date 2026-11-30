@@ -25,12 +25,18 @@ export function isSameUnitSupportKind(
     case 'trait': {
       // Trait support stacks only with support for that same trait: a
       // phalanx stack and a formation stack are two stacks.
+      // A support of another kind holds no trait, so its trait reads as
+      // missing and never equals this one; the kind check ahead of the trait
+      // comparison adds nothing the comparison does not, so a mutant removing
+      // it is equivalent.
       const same =
         support2.supportType === 'trait' && support1.trait === support2.trait;
       return same;
     }
     case 'unitType': {
       // Unit-type support stacks only with support naming that same type.
+      // Likewise a support of another kind holds no unit type, so the kind
+      // check ahead of the comparison is equivalent to leave out.
       const same =
         support2.supportType === 'unitType' &&
         support1.unitTypeId === support2.unitTypeId;
