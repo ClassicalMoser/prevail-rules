@@ -1,4 +1,4 @@
-import type { GameState, OwnedPlayerForGameState } from '@game';
+import type { AuthoritativeGameState } from '@game';
 import type { EnginePorts, RunnerResponse } from '@application/ports';
 import { applyEvent } from '@transforms';
 import { recordEvent } from '@application/composable';
@@ -10,11 +10,6 @@ import type { GameModeName } from '@ruleValues';
  * game owed it: applies it, records it in the game's stream with the state
  * it led to, and tells the game's subscribers.
  *
- * TODO(composition): both callers (`advanceEffects`, `processPlayerChoice`)
- * pass the authoritative state, so the generic and the intersection type on
- * the choice, which `STYLE.md` rules out, serve no caller. Settle by taking
- * `AuthoritativeGameState` and `PlayerChoiceEvent` outright.
- *
  * @param gameId - The game
  * @param gameMode - The mode it is played in, for its subscribers
  * @param event - The event: an effect a procedure built, or a choice already validated
@@ -23,15 +18,13 @@ import type { GameModeName } from '@ruleValues';
  * @returns The state the event led to, or the storage's reason it was not recorded
  * @throws When the event cannot be applied to the state; nothing is recorded
  */
-export async function processEvent<S extends GameState>(
+export async function processEvent(
   gameId: string,
   gameMode: GameModeName,
-  event:
-    | GameEffectEvent
-    | (PlayerChoiceEvent & { player: OwnedPlayerForGameState<S> }),
-  gameState: S,
+  event: GameEffectEvent | PlayerChoiceEvent,
+  gameState: AuthoritativeGameState,
   ports: EnginePorts,
-): Promise<RunnerResponse<S>> {
+): Promise<RunnerResponse<AuthoritativeGameState>> {
   // The event is applied first: the stream is the game's history, so it
   // records only events the game has actually taken. An event that cannot be
   // applied throws here and leaves the stream as it was.
@@ -53,6 +46,9 @@ export async function processEvent<S extends GameState>(
   }
 
   // If everything succeeded, return the new game state
-  const processed: RunnerResponse<S> = { data: newGameState, result: true };
+  const processed: RunnerResponse<AuthoritativeGameState> = {
+    data: newGameState,
+    result: true,
+  };
   return processed;
 }
