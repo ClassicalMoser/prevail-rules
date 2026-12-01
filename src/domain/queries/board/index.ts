@@ -66,5 +66,8 @@ export { findCommanderSpace } from './findCommanderSpace';
 // The same, insisting the commander is on the board.
 export { getCommanderSpace } from './getCommanderSpace';
 
+// Whether a side's own commander stands on a given space.
+export { isCommanderStandingOnSpace } from './isCommanderStandingOnSpace';
+
 // Whether the diagonal between two spaces is free of enemy units.
 export { diagonalIsClear } from './diagonalIsClear';

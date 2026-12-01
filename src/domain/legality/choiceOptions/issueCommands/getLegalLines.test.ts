@@ -301,34 +301,44 @@ describe('listsWholeLine function', () => {
     'E-1 to E-3 is a line of a rank of four',
   );
 
+  // The line's units alone, in rank order: an order names units, not
+  // where they stand.
+  const lineUnits = line.units.map((member) => member.unit);
+
   /** The units standing on the given spaces, in that order. */
   const unitsAt = (spaces: Coordinate[]) =>
     spaces.map((space) => unitAt(space).unit);
 
   it('accepts the line listed in rank order', () => {
-    expect(listsWholeLine(line, unitsAt(['E-1', 'E-2', 'E-3']))).toBe(true);
+    expect(listsWholeLine(lineUnits, unitsAt(['E-1', 'E-2', 'E-3']))).toBe(
+      true,
+    );
   });
 
   it('accepts the line listed from its other end', () => {
     // A line is named from either end, so its units may be read either way.
-    expect(listsWholeLine(line, unitsAt(['E-3', 'E-2', 'E-1']))).toBe(true);
+    expect(listsWholeLine(lineUnits, unitsAt(['E-3', 'E-2', 'E-1']))).toBe(
+      true,
+    );
   });
 
   it('refuses a list that skips a unit between the ends', () => {
     // E-2 stands between the ends, so the order commands it too.
-    expect(listsWholeLine(line, unitsAt(['E-1', 'E-3']))).toBe(false);
+    expect(listsWholeLine(lineUnits, unitsAt(['E-1', 'E-3']))).toBe(false);
   });
 
   it('refuses a list that runs past an end', () => {
     // E-4 stands beyond E-3, outside the line these ends name.
-    expect(listsWholeLine(line, unitsAt(['E-1', 'E-2', 'E-3', 'E-4']))).toBe(
-      false,
-    );
+    expect(
+      listsWholeLine(lineUnits, unitsAt(['E-1', 'E-2', 'E-3', 'E-4'])),
+    ).toBe(false);
   });
 
   it('refuses a list of the right length out of rank order', () => {
     // Every unit of the line is there, but the middle is not in the middle.
-    expect(listsWholeLine(line, unitsAt(['E-2', 'E-1', 'E-3']))).toBe(false);
+    expect(listsWholeLine(lineUnits, unitsAt(['E-2', 'E-1', 'E-3']))).toBe(
+      false,
+    );
   });
 });
 

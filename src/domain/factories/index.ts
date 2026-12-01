@@ -13,6 +13,9 @@ export { createEmptyBoard } from './board';
 // Blank game for a mode: mode-sized board, empty piles, initiative white.
 export { createEmptyGameState } from './game';
 
+// A round as it opens: round 0 is setup, later rounds start in Phase 1.
+export { createOpenedRoundState } from './game';
+
 // New game from both armies: empty shell, dealt hands, reserved instances.
 export { createInitialGameState } from './game';
 

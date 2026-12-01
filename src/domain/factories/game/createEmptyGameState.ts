@@ -4,6 +4,7 @@ import type { AuthoritativeGameState } from '@game';
 import type { GameModeName } from '@ruleValues';
 import { createCardState } from './createCardState';
 import { createOwnedCardState } from './createOwnedCardState';
+import { createOpenedRoundState } from './createOpenedRoundState';
 import { createEmptyBoard } from '@factories/board';
 
 /**
@@ -30,12 +31,7 @@ function createEmptyGameStateOnBoard(board: Board): AuthoritativeGameState {
     },
     // Setup is round 0, with its own events; the first round to be played is
     // round 1, which setup starts once every unit is placed.
-    currentRoundState: {
-      commandedUnits: [],
-      completedPhases: [],
-      currentPhaseState: 'none',
-      roundNumber: 0,
-    },
+    currentRoundState: createOpenedRoundState(0),
     // No units or commanders initialized yet.
     lostCommanders: [],
     reservedUnits: [],

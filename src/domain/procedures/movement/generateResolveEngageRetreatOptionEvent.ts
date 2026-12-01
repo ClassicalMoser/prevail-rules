@@ -6,14 +6,11 @@ import {
 } from '@events';
 import { getLegalRetreats } from '@legality';
 import {
-  findPlayerUnitWithPosition,
   getCurrentUnitStat,
+  getFrontEngagementDefender,
   getFrontEngagementStateFromMovement,
-  getMovementResolutionState,
-  getOtherPlayer,
   modifiersFromCompletedCommitment,
 } from '@queries';
-import { throwIfPending } from '@utils';
 /**
  * Generates a ResolveEngageRetreatOptionEvent by working out the retreats the
  * defending unit may make during a front engagement.
@@ -33,35 +30,14 @@ export function generateResolveEngageRetreatOptionEvent(
   // a flank defender may not retreat and a rear one routs (§6.3.4, §6.3.3).
   // Asked during either, or with no engagement, the getter throws.
   const engagementState = getFrontEngagementStateFromMovement(state);
-  const { movingUnit: engagingUnit, targetPlacement } =
-    getMovementResolutionState(state);
 
   // The defender shares the space the move ends in with the engaging unit,
   // which entered it as the engagement started; it is the other side's unit
   // there.
-  // An engagement starts only from a move already written, so the move is
-  // written whenever a front engagement is under way.
-  // TODO(composition): this finding of the defender, from the move's end
-  // space and the other side, is written again in
-  // `applyOpenRetreatFromEngagementEvent`, throws and all. Settle with one
-  // `@queries` reader for the defender of the front engagement under way,
-  // asked by both.
-  const engagedSpace = throwIfPending(
-    targetPlacement,
-    'The move has not been written yet',
-  );
-  const defender = findPlayerUnitWithPosition(
-    state.boardState,
-    engagedSpace.coordinate,
-    getOtherPlayer(engagingUnit.playerSide),
-  );
-
   // A front engagement leaves both units in the space until the defender
   // falls back (§6.3.2), so a space without the defender is a fault in
-  // whatever wrote the board.
-  if (defender === undefined) {
-    throw new Error('No defender stands in the engaged space');
-  }
+  // whatever wrote the board, and the getter throws.
+  const defender = getFrontEngagementDefender(state);
   const defendingUnit = defender.unit;
 
   // The defender may have committed a card for +1 Speed or +1 Flexibility

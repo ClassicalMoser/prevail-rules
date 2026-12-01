@@ -81,7 +81,7 @@ describe('updateReverseState function', () => {
     );
 
     expect(() => updateReverseState(shooting, turned)).toThrow(
-      'No reverse state found in attack apply state',
+      'No reverse is in play for white',
     );
   });
 
@@ -99,7 +99,7 @@ describe('updateReverseState function', () => {
     );
 
     expect(() => updateReverseState(fighting, turned)).toThrow(
-      'No reverse state found in attack apply state',
+      'No reverse is in play for white',
     );
   });
 
@@ -117,7 +117,7 @@ describe('updateReverseState function', () => {
     const between = createGameStateResolvingCommand('pending');
 
     expect(() => updateReverseState(between, turned)).toThrow(
-      'No command resolution state found',
+      'No current command resolution state',
     );
   });
 
@@ -128,7 +128,7 @@ describe('updateReverseState function', () => {
     );
 
     expect(() => updateReverseState(playingCards, turned)).toThrow(
-      'Reverse state update not expected in phase: playCards',
+      'Attack apply state not available in phase: playCards',
     );
   });
 });

@@ -19,6 +19,9 @@ export {
 export { findFrontEngagementStateFromMovement } from './findFrontEngagementStateFromMovement';
 export { findRearEngagementStateFromMovement } from './findRearEngagementStateFromMovement';
 
+// The unit a front engagement was met by, standing in the space the move ended in.
+export { getFrontEngagementDefender } from './getFrontEngagementDefender';
+
 // Where a front engagement stands, the one reading both the sequencer and
 // the legal options dispatch on.
 export { getFrontEngagementStage } from './getFrontEngagementStage';

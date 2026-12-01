@@ -1,6 +1,6 @@
 import type { AttackApplyState, GameState } from '@game';
-import { isPending } from '@utils';
 import { getCurrentPhaseState } from '@queries/sequencing/phases/getCurrentPhaseState';
+import { areBothMeleeAppliesWritten } from '@queries/sequencing/meleeResolution/areBothMeleeAppliesWritten';
 import { getMeleeResolutionState } from '@queries/sequencing/meleeResolution/getMeleeResolutionState';
 import { findNextMeleeAttackApplyToClose } from './findNextMeleeAttackApplyToClose';
 import { getRangedAttackApplyState } from './getRangedAttackApplyState';
@@ -33,10 +33,7 @@ export function getAttackApplyToClose(state: GameState): AttackApplyState {
   if (phaseState.phase === 'resolveMelee') {
     const melee = getMeleeResolutionState(state);
     // Both sides' applies are written before either is closed (§7.5.6).
-    if (
-      isPending(melee.attackOnFirstPlayerApplyState) ||
-      isPending(melee.attackOnSecondPlayerApplyState)
-    ) {
+    if (!areBothMeleeAppliesWritten(melee)) {
       throw new Error(
         'A melee attack apply has not been written yet, so none can close',
       );

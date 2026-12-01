@@ -1,13 +1,9 @@
 import type { GameState } from '@game';
 import { isPending } from '@utils';
-import { getOtherPlayer } from '@queries/player';
+import { getPlayersInResolutionOrder } from '@queries/player/getPlayersInResolutionOrder';
 import type { RetreatLocation } from './findRetreatLocation';
 import { findRetreatLocation } from './findRetreatLocation';
 
-// TODO(composition): the second-player-first order of players is written
-// out here, in findRetreatAwaitingMove and in
-// findRetreatAwaitingRout; getMeleeAppliesInResolutionOrder holds the same order
-// by slot. Settled by one query for the players in the order their units suffer.
 /**
  * The retreat whose owner has more than a single way back to choose among,
  * with the parent holding it.
@@ -30,8 +26,7 @@ export function findRetreatAwaitingChoice(
   // In a melee the first player's attack takes effect first, so the second player's
   // unit suffers first (§7.5.6); elsewhere only one unit is retreating, and
   // the order asks after it all the same.
-  const firstPlayer = state.currentInitiative;
-  for (const player of [getOtherPlayer(firstPlayer), firstPlayer]) {
+  for (const player of getPlayersInResolutionOrder(state)) {
     const location = findRetreatLocation(state, player);
     // Still falling back, no way back chosen yet, and somewhere to go: a unit
     // with no legal retreat routs instead (§9.1.6) and has nothing to choose.

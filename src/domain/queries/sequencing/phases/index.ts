@@ -1,5 +1,7 @@
 // The phase in progress. A named getter throws unless that phase is current.
 export { getCurrentPhaseState } from './getCurrentPhaseState';
+// The same, `undefined` before the first phase.
+export { findCurrentPhaseState } from './findCurrentPhaseState';
 export { getPlayCardsPhaseState } from './getPlayCardsPhaseState';
 export { getMoveCommandersPhaseState } from './getMoveCommandersPhaseState';
 // Whose commander moves next, passing over a side whose commander has fallen.

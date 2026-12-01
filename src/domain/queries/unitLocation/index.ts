@@ -1,3 +1,6 @@
+// One name for a space and a facing, to key a map by.
+export { derivePlacementKey } from './derivePlacementKey';
+
 // Two placements are the same space facing the same way.
 export { isSameMovePath } from './isSameMovePath';
 export { isSamePlacement } from './isSamePlacement';

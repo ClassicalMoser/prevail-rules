@@ -1,4 +1,5 @@
 import type { CardState } from '@game';
+import { hasPlayerChosenCard } from './hasPlayerChosenCard';
 
 /**
  * Whether both players have chosen the card they will play (§4.1.1). The
@@ -13,7 +14,7 @@ export function haveBothPlayersChosenCards(cardState: CardState): boolean {
   // A card chosen and not yet revealed waits face down; the reveal comes only
   // once both sides have one there (§4.1.2).
   const both =
-    cardState.black.awaitingPlay !== null &&
-    cardState.white.awaitingPlay !== null;
+    hasPlayerChosenCard(cardState, 'black') &&
+    hasPlayerChosenCard(cardState, 'white');
   return both;
 }

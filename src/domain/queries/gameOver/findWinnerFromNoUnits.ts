@@ -2,7 +2,7 @@ import type { PlayerSide } from '@entities';
 import type { GameState } from '@game';
 
 import { getPlayerUnitsOnBoard } from '../unit/getPlayerUnitsOnBoard';
-import { isFriendlyUnit } from '../unit/isFriendlyUnit';
+import { getPlayerUnitsInReserve } from '../unit/getPlayerUnitsInReserve';
 
 /**
  * No-units loss rule (§11.4): a player whose army is destroyed to the last
@@ -22,10 +22,10 @@ export function findWinnerFromNoUnits(
   // army not yet fielded is not a destroyed one.
   const whiteHasArmy =
     getPlayerUnitsOnBoard(state, 'white').size > 0 ||
-    state.reservedUnits.some((unit) => isFriendlyUnit(unit, 'white'));
+    getPlayerUnitsInReserve(state, 'white').length > 0;
   const blackHasArmy =
     getPlayerUnitsOnBoard(state, 'black').size > 0 ||
-    state.reservedUnits.some((unit) => isFriendlyUnit(unit, 'black'));
+    getPlayerUnitsInReserve(state, 'black').length > 0;
 
   // Only a destroyed army loses. A board with no armies at all is a game
   // not yet begun, not a defeat — and in play both armies can never vanish

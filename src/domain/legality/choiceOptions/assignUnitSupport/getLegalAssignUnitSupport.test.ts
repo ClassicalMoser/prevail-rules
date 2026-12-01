@@ -91,7 +91,7 @@ describe('getLegalAssignUnitSupport function', () => {
     );
 
     expect(() => getLegalAssignUnitSupport(choosing)).toThrow(
-      'Not on a resolve rally step: firstPlayerChooseRally',
+      'Not in a resolveRally step: firstPlayerChooseRally',
     );
   });
 

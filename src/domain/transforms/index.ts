@@ -141,6 +141,8 @@ export {
   // Cleanup.
   // One player's rally (§10.3).
   updateRallyResolutionState,
+  // A rally over, and cleanup moved on from it (§10.3.6).
+  completeRallyResolution,
 
   // What each seat may see (§1.4).
   // The game state as one seat or a spectator may see it.

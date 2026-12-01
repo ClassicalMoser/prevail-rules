@@ -1,6 +1,6 @@
 import type { GameState, RetreatState } from '@game';
 import { isNone, isPending } from '@utils';
-import { hasInitiative } from '@queries/player';
+import { findMeleeAttackApplyState } from '../attackApply/findMeleeAttackApplyState';
 import { isFriendlyUnit } from '@queries/unit';
 import { isOpenSubstep } from '../isOpenSubstep';
 
@@ -119,9 +119,7 @@ export function findRetreatLocation(
     }
     // The slots are named for whose unit holds the result, so the owner
     // picks the slot.
-    const sideApply = hasInitiative(state, player)
-      ? melee.attackOnFirstPlayerApplyState
-      : melee.attackOnSecondPlayerApplyState;
+    const sideApply = findMeleeAttackApplyState(state, melee, player);
     // The other unit's blow is not yet measured.
     if (isPending(sideApply)) {
       return undefined;

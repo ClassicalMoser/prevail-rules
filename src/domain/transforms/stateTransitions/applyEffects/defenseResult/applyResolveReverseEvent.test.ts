@@ -210,7 +210,7 @@ describe('applyResolveReverseEvent function', () => {
 
       expect(() =>
         applyResolveReverseEvent(reverseOf(white, 'south'), state),
-      ).toThrow('This attack apply applied no reverse to resolve');
+      ).toThrow('No reverse is in play for white');
     });
   });
 

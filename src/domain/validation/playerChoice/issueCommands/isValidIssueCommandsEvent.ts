@@ -14,42 +14,10 @@ import {
   getLegalUnitsToOrder,
   getLinesOrderRefusalReason,
   getUnitsOrderRefusalReason,
+  listsWholeLine,
 } from '@legality';
 import { isSameUnitInstance } from '@queries';
 import { findIllegal } from '@utils';
-
-// TODO(composition): this is `listsWholeLine` in @legality
-// (`getLegalLines.ts`) again. Compared on every input: both refuse a list of
-// another length, then match unit for unit with `isSameUnitInstance` in rank
-// order or reversed; neither throws, and no sentinel reaches either. It cannot
-// call that one, because `findIllegal` compares two parts of one type and
-// `listsWholeLine` takes a `LegalLine`, placements and all, while a player
-// names units alone. Settled by `listsWholeLine` taking the line's units, and
-// this function going.
-/** Whether two lists name the same line, unit by unit, read either way. */
-function isSameLine(
-  offered: readonly UnitInstance[],
-  submitted: readonly UnitInstance[],
-): boolean {
-  // An order to a line commands every unit of it (§4.3.5), so the list must
-  // hold exactly the line's units: none skipped between the ends, none added
-  // beyond them. A list of another length is not the line.
-  const matches = (ordered: readonly UnitInstance[]): boolean =>
-    ordered.length === submitted.length &&
-    ordered.every((unit, index) => {
-      // The lengths already match, so `listed` is always there; the check
-      // only satisfies the type. A mutant dropping the check is equivalent.
-      const listed = submitted[index];
-      return listed !== undefined && isSameUnitInstance(unit, listed);
-    });
-
-  // A line is named from either end (§4.3.5), so its units may be listed in
-  // rank order or from the other end.
-  const same = matches(offered) || matches(offered.toReversed());
-
-  // True when the player listed the offered line, read one way or the other.
-  return same;
-}
 
 /**
  * A units order: each unit must have been offered after the units before it
@@ -123,7 +91,9 @@ function isValidLinesAllocation(
       );
       return { mayStop: offer.mayStop, next };
     },
-    isSameLine,
+    // A line is named by its units, listed in rank order from either end
+    // (§4.3.5), so the submitted list must be the offered line's units.
+    listsWholeLine,
   );
 
   // Every line was offered in turn: the order stands as named.

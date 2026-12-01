@@ -3,19 +3,14 @@ import type { AuthoritativeGameState } from '@game';
 import { PLAY_CARDS_PHASE } from '@game';
 import { getSingleUnitWithPlacementAtCoordinate } from '@queries';
 import {
-  createGameStateWithEngagedUnits,
   createPlayableGame,
   createTestUnit,
   placed,
-  replaceBoard,
   resolvingShootOrder,
 } from '@testing';
-import { addUnitToBoard, updatePhaseState } from '@transforms';
+import { updatePhaseState } from '@transforms';
 
-import {
-  getLegalRangedAttackSupporters,
-  getLegalRangedAttackTargets,
-} from './getLegalRangedAttackOptions';
+import { getLegalRangedAttackSupporters } from './getLegalRangedAttackSupporters';
 
 /**
  * Black carries out a Shoot order in each case, holding the initiative. A
@@ -41,75 +36,6 @@ function blackShootingWith(
   const shooting = resolvingShootOrder(game, orderedUnits);
   return shooting;
 }
-
-describe('getLegalRangedAttackTargets function', () => {
-  it('offers the enemies in the arc within Range, and not a friend there', () => {
-    // Black's Range-2 unit faces north. A white unit and a black one stand
-    // in its arc.
-    const state = blackShootingWith(
-      [
-        { coord: 'E-5', facing: 'north', player: 'black', range: 2 },
-        { coord: 'D-5', facing: 'north', player: 'black' },
-        { coord: 'C-7', facing: 'south', player: 'white' },
-      ],
-      ['E-5'],
-    );
-    const shooter = getSingleUnitWithPlacementAtCoordinate(
-      state.boardState,
-      'E-5',
-    );
-    const enemy = getSingleUnitWithPlacementAtCoordinate(
-      state.boardState,
-      'C-7',
-    );
-
-    // Only the enemy is a target.
-    expect(getLegalRangedAttackTargets(shooter, state)).toStrictEqual([enemy]);
-  });
-
-  it('offers no enemy outside the arc or beyond Range', () => {
-    // Black's Range-1 unit faces north. One white unit is two spaces out,
-    // another at its flank.
-    const state = blackShootingWith(
-      [
-        { coord: 'E-5', facing: 'north', player: 'black', range: 1 },
-        { coord: 'C-5', facing: 'south', player: 'white' },
-        { coord: 'E-6', facing: 'west', player: 'white' },
-      ],
-      ['E-5'],
-    );
-    const shooter = getSingleUnitWithPlacementAtCoordinate(
-      state.boardState,
-      'E-5',
-    );
-
-    expect(getLegalRangedAttackTargets(shooter, state)).toStrictEqual([]);
-  });
-
-  it('offers no enemy locked in a melee, even in the arc', () => {
-    // A black unit and a white one are engaged on D-5, in front of Black's
-    // free shooter on E-5.
-    const engagedBlack = createTestUnit('black', { attack: 2 });
-    const engagedWhite = createTestUnit('white', { attack: 2 });
-    const engaged = createGameStateWithEngagedUnits(
-      engagedBlack,
-      engagedWhite,
-      'D-5',
-    );
-    const shooter = placed(
-      createTestUnit('black', { range: 2 }),
-      'E-5',
-      'north',
-    );
-    const state = replaceBoard(
-      engaged,
-      addUnitToBoard(engaged.boardState, shooter),
-    );
-
-    // You cannot shoot into a melee (§4.3.11 step 3, §7.4.2).
-    expect(getLegalRangedAttackTargets(shooter, state)).toStrictEqual([]);
-  });
-});
 
 describe('getLegalRangedAttackSupporters function', () => {
   it('offers a unit of the same order that could make the same shot itself', () => {

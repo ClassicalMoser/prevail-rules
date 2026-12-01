@@ -2,7 +2,7 @@ import type { RandomSource } from '@utils';
 import type { ResolveRallyEvent } from '@events';
 import type { GameState } from '@game';
 import { GAME_EFFECT_EVENT_TYPE, RESOLVE_RALLY_EFFECT_TYPE } from '@events';
-import { getRallyingPlayer } from '@queries';
+import { getPlayedCards, getRallyingPlayer } from '@queries';
 
 /**
  * Generates a ResolveRallyEvent by randomly selecting a card to burn.
@@ -39,10 +39,7 @@ export function generateResolveRallyEvent(
 
   // The burn comes from the rallying player's played pile (§10.3.2). Played
   // cards lie face up, so every view of the game holds them.
-  // TODO(composition): the played pile is read off the card state by hand,
-  // here and in `getLegalChooseRallyEvent`. Settle with a `@queries` reader
-  // both ask.
-  const playedCards = state.cardState[rallyingPlayer].played;
+  const playedCards = getPlayedCards(state.cardState, rallyingPlayer);
 
   // There is always something to burn: this round's card went to the played
   // pile at the start of Cleanup (§10.3.3). An empty pile is a fault in the

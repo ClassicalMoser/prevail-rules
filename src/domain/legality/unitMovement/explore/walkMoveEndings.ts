@@ -1,3 +1,4 @@
+import { derivePlacementKey } from '@queries';
 import type { MoveContext } from './moveContext';
 import type { MoveResult } from './moveResult';
 import type { MoveState } from './moveState';
@@ -59,12 +60,9 @@ export function walkMoveEndings(
       return;
     }
 
-    // TODO(composition): `getSmallestMovePerEnding` writes the same
-    // space-and-facing key for a placement. One reader of that key would
-    // keep the two from drifting apart.
     // An arrival no better than one already walked from here finds nothing
     // new.
-    const position = `${state.coordinate}|${state.facing}`;
+    const position = derivePlacementKey(state.coordinate, state.facing);
     const speed = state.remainingSpeed;
     const flexibility = state.remainingFlexibility;
     const before = arrivals.get(position) ?? [];

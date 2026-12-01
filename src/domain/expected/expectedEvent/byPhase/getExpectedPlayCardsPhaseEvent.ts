@@ -1,6 +1,10 @@
 import type { ExpectedEventInfo } from '@events';
 import type { GameState } from '@game';
-import { getPlayCardsPhaseState, haveBothPlayersChosenCards } from '@queries';
+import {
+  getPlayCardsPhaseState,
+  hasPlayerChosenCard,
+  haveBothPlayersChosenCards,
+} from '@queries';
 
 /**
  * Gets information about the expected event for the PlayCards phase.
@@ -32,11 +36,8 @@ export function getExpectedPlayCardsPhaseEvent(
 
       // Which side already has a card waiting face down. Every view can tell
       // that a card waits, even where it cannot tell which card.
-      // TODO(composition): "has this player chosen" is read by hand here, in
-      // `haveBothPlayersChosenCards` and in `getLegalChooseCardOptions`.
-      // Settle with one query in `@queries` that all three ask.
-      const blackCardChosen = state.cardState.black.awaitingPlay !== null;
-      const whiteCardChosen = state.cardState.white.awaitingPlay !== null;
+      const blackCardChosen = hasPlayerChosenCard(state.cardState, 'black');
+      const whiteCardChosen = hasPlayerChosenCard(state.cardState, 'white');
       const oneCardChosen = blackCardChosen || whiteCardChosen;
 
       // The choices are simultaneous (§4.1.1), but they arrive one at a time.

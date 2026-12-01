@@ -1,4 +1,5 @@
 import type { BoardSpace, PlayerSide } from '@entities';
+import { isFriendlyUnit } from '../unit/isFriendlyUnit';
 import { hasEngagedUnits } from './hasEngagedUnits';
 import { hasSingleUnit } from './hasSingleUnit';
 
@@ -21,11 +22,9 @@ export function hasEnemyUnit(
   }
   // A single unit is an enemy when it fights for the other side; an empty
   // space holds none.
-  // TODO(composition): the side test repeats `isFriendlyUnit`, the same
-  // comparison with no throw. Settled by calling it.
   const enemy =
     hasSingleUnit(space.unitPresence) &&
-    space.unitPresence.unit.playerSide !== playerSide;
+    !isFriendlyUnit(space.unitPresence.unit, playerSide);
 
   // True when an enemy stands here, on its own or in a fight.
   return enemy;

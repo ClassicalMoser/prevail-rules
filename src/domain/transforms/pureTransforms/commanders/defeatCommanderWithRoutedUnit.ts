@@ -1,6 +1,6 @@
 import type { UnitWithPlacement } from '@entities';
 import type { GameState } from '@game';
-import { getBoardSpace } from '@queries';
+import { isCommanderStandingOnSpace } from '@queries';
 import { defeatCommander } from './defeatCommander';
 
 /**
@@ -24,15 +24,15 @@ export function defeatCommanderWithRoutedUnit<S extends GameState>(
   // Is the routing unit's own commander in its space?
   const side = routing.unit.playerSide;
   const { coordinate } = routing.placement;
-  const space = getBoardSpace(state.boardState, coordinate);
+  const standsWithUnit = isCommanderStandingOnSpace(
+    state.boardState,
+    coordinate,
+    side,
+  );
 
   // Only a commander standing with its own routing unit falls; one anywhere
   // else is untouched.
-  // TODO(composition): "does this side's commander stand on this space" is
-  // asked by hand here and in `applyResolveRetreatEvent`,
-  // `getLegalCommanderMoves` and `isValidMoveUnitEvent`, each reading
-  // `space.commanders`. Settle by one `@queries` reader they all call.
-  if (!space.commanders.includes(side)) {
+  if (!standsWithUnit) {
     // Nothing changes.
     return state;
   }

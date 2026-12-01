@@ -1,11 +1,6 @@
 import type { ResolveReverseEvent } from '@events';
 import type { GameState, ReverseState } from '@game';
-import {
-  getAttackApplyStateOfPlayer,
-  getPositionOfUnit,
-  getReverseStateFromAttackApply,
-} from '@queries';
-import { throwIfBypassed } from '@utils';
+import { getPositionOfUnit, getReverseState } from '@queries';
 import {
   moveUnitOnBoard,
   updateReverseState,
@@ -37,23 +32,11 @@ export function applyResolveReverseEvent<S extends GameState>(
     facing: event.facing,
   });
 
-  // The attack whose results the unit is taking: the shot's one apply, or
-  // in a melee the apply on its owner's side.
-  const attackApplyState = getAttackApplyStateOfPlayer(
-    state,
-    event.unit.playerSide,
-  );
-
-  // The reverse this event resolves. An attack that did not reach the unit's
-  // Reverse has none, and resolving one then is a fault in the sequence.
-  // TODO(composition): this walk is repeated inside `updateReverseState`,
-  // and there is no `getReverseState(state, player)` as there is for retreats
-  // and routs. Settled by that reader in `@queries`, or by a transform that
-  // completes the open reverse itself.
-  const currentReverseState = throwIfBypassed(
-    getReverseStateFromAttackApply(attackApplyState),
-    'This attack apply applied no reverse to resolve',
-  );
+  // The reverse this event resolves, on the attack whose results the unit is
+  // taking: the shot's one apply, or in a melee the apply on its owner's side.
+  // An attack that did not reach the unit's Reverse has none, and resolving
+  // one then is a fault in the sequence.
+  const currentReverseState = getReverseState(state, event.unit.playerSide);
 
   // Turned or not, the reverse has been carried out and is owed nothing more.
   const newReverseState: ReverseState = {

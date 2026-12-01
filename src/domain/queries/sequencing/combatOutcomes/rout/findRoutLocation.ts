@@ -6,7 +6,7 @@ import type {
   RoutState,
 } from '@game';
 import { isNone, isPending } from '@utils';
-import { hasInitiative } from '@queries/player';
+import { findMeleeAttackApplyState } from '../attackApply/findMeleeAttackApplyState';
 import { findRallyingPlayer } from '@queries/sequencing/rallyResolution/cleanupPhase/findRallyingPlayer';
 import { findRallyResolutionState } from '@queries/sequencing/rallyResolution/findRallyResolutionState';
 import { isOpenSubstep } from '../isOpenSubstep';
@@ -189,9 +189,7 @@ function routInCurrentContext(
     // Settled by rewording as in `findRetreatLocation`.
     // Both sides strike at once, so both can be routing. The slots are named
     // for the order they resolve in, so the owner is placed in that order.
-    const sideApply = hasInitiative(state, player)
-      ? melee.attackOnFirstPlayerApplyState
-      : melee.attackOnSecondPlayerApplyState;
+    const sideApply = findMeleeAttackApplyState(state, melee, player);
     // The other unit's blow is not yet measured.
     if (isPending(sideApply)) {
       return undefined;

@@ -6,7 +6,7 @@ import {
   modifiersFromCompletedCommitment,
 } from '@queries';
 import { isResolved } from '@utils';
-import { getLegalRangedAttackTargets } from './getLegalRangedAttackOptions';
+import { getLegalRangedAttackTargets } from './getLegalRangedAttackTargets';
 
 /**
  * What a named shooter may aim at, once its card is committed or refused:

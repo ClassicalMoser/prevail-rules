@@ -2,7 +2,6 @@ import type { PlayerSide, UnitInstance, UnitSupport } from '@entities';
 import type { GameState } from '@game';
 import {
   findOwnedPlayerCardState,
-  getCleanupPhaseState,
   getCurrentRallyResolutionState,
   getPlayerUnitsOnBoard,
   getRallyingPlayer,
@@ -61,23 +60,14 @@ export function getLegalAssignUnitSupport<S extends GameState>(
 ): LegalAssignUnitSupport {
   // Support is assigned in cleanup, on the step that carries out a rally
   // (§10.3.2 step 4); the choose-rally steps and the steps either side of
-  // both rallies have no rally to assign for.
-  // TODO(composition): `getCurrentRallyResolutionState` below makes the same
-  // step check and throws `Not in a resolveRally step`, so this one only
-  // words the fault first. Settle by dropping it, once that message is the
-  // one wanted.
-  const phaseState = getCleanupPhaseState(gameState);
-  if (
-    phaseState.step !== 'firstPlayerResolveRally' &&
-    phaseState.step !== 'secondPlayerResolveRally'
-  ) {
-    throw new Error(`Not on a resolve rally step: ${phaseState.step}`);
-  }
+  // both rallies have no rally to assign for, and reading the current rally
+  // refuses to answer there.
+  const rallyState = getCurrentRallyResolutionState(gameState);
 
   // The check is made in the instant after the rally gathers every card
   // back into hand, and only once (§10.4.1). Not yet burnt, or already
   // assigned: nothing is due.
-  if (!isAwaitingUnitSupport(getCurrentRallyResolutionState(gameState))) {
+  if (!isAwaitingUnitSupport(rallyState)) {
     throw new Error('The rally is not awaiting unit support');
   }
 

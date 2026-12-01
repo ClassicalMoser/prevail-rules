@@ -1,5 +1,5 @@
 import type { RoundEndEvent } from '@events';
-import { createOpenedPlayCardsPhaseState } from '@factories';
+import { createOpenedRoundState } from '@factories';
 import type { GameState } from '@game';
 
 import { updateRoundState } from '@transforms/pureTransforms';
@@ -26,24 +26,15 @@ export function applyRoundEndEvent<S extends GameState>(
   // field read needs none.
   const newRoundNumber = state.currentRoundState.roundNumber + 1;
 
-  // Create the new play cards phase state for the next round
   // Every round opens with both players choosing a card in secret (§4.1.1).
-  const newPhaseState = createOpenedPlayCardsPhaseState();
-
-  // Update the round state
   // Nothing carries over from the round that ended but what is on the table
   // (§1.5): no unit has been ordered yet, since a unit is ordered once a
   // round (§4.3.6), and no phase is finished. The initiative, the board and
   // the cards stay as they are.
-  // TODO(composition): the same empty round is written out by
-  // `createEmptyGameState` for round 0. Settle by one factory for a round as
-  // it opens, which both call.
-  const advanced = updateRoundState(state, {
-    commandedUnits: [],
-    completedPhases: [],
-    currentPhaseState: newPhaseState,
-    roundNumber: newRoundNumber,
-  });
+  const newRound = createOpenedRoundState(newRoundNumber);
+
+  // Update the round state
+  const advanced = updateRoundState(state, newRound);
 
   // The next round, at its first step.
   return advanced;

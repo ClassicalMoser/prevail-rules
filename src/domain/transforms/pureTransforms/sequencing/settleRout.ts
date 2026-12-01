@@ -1,16 +1,9 @@
 import type { PlayerSide } from '@entities';
 import type { GameState, RoutState } from '@game';
 import type { RoutLocation } from '@queries';
-import {
-  findRoutLocation,
-  getCurrentRallyResolutionState,
-  getNextStepForResolveRally,
-  getRallyingPlayer,
-  getRetreatState,
-} from '@queries';
+import { findRoutLocation, getRetreatState } from '@queries';
 import { completeEngagementInMovement } from './completeEngagementInMovement';
-import { updateCleanupStep } from './updateCleanupStep';
-import { updateRallyResolutionState } from './updateRallyResolutionState';
+import { completeRallyResolution } from './completeRallyResolution';
 import { updateRearEngagementResolutionState } from './updateRearEngagementResolutionState';
 import { updateRetreatState } from './updateRetreatState';
 import { updateRoutState } from './updateRoutState';
@@ -43,29 +36,6 @@ function closeRearEngagement<S extends GameState>(state: S): S {
   // (§6.3.3), and its move can be finished.
   const closed = completeEngagementInMovement(resolved);
   return closed;
-}
-
-/**
- * A rally whose uncovered units have routed and been paid for is over, and
- * cleanup moves on to the next player's rally, or past the rallies.
- */
-function closeRally<S extends GameState>(state: S): S {
-  // The rally the cleanup step is on, whose support check routed these units.
-  const rallyingPlayer = getRallyingPlayer(state);
-  const rally = getCurrentRallyResolutionState(state);
-
-  // Paying for the units it could not hold is the last part of a rally
-  // (§10.4.7), so the rally is over.
-  const closed = updateRallyResolutionState(state, rallyingPlayer, {
-    ...rally,
-    completed: true,
-  });
-
-  // The first player finishes their rally before the second chooses whether
-  // to rally (§10.3.6); after the second, cleanup is done.
-  const nextStep = getNextStepForResolveRally(state);
-  const advanced = updateCleanupStep(closed, nextStep);
-  return advanced;
 }
 
 /**
@@ -118,7 +88,7 @@ export function settleRout<S extends GameState>(
     // Caught from behind, the defender routed and nothing else happens.
     rearEngagementMovement: () => closeRearEngagement(written),
     // The support check's routs are paid together, once (§10.4.7).
-    rally: () => closeRally(written),
+    rally: () => completeRallyResolution(written),
     // The attack's apply closes in `completeAttackApply`, after every result
     // due on it is carried out.
     rangedAttack: () => written,

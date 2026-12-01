@@ -30,7 +30,7 @@ describe('getMeleeResolutionState function', () => {
 
     // Asking for a melee here is out of turn.
     expect(() => getMeleeResolutionState(state)).toThrow(
-      'Not in resolveMelee phase',
+      'Expected resolveMelee phase, got issueCommands',
     );
   });
 

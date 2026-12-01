@@ -1,5 +1,5 @@
 import type { GameState } from '@game';
-import { isNone } from '@utils';
+import { findCurrentPhaseState } from '../sequencing/phases/findCurrentPhaseState';
 import { haveBothPlayersChosenCards } from '../card/haveBothPlayersChosenCards';
 
 /**
@@ -16,8 +16,8 @@ export function isChoosingCardsInSecret(state: GameState): boolean {
   // Setup has no phase, so no card is being chosen.
   // Setup's `'none'` has no `phase` to match below, so the choice test would
   // answer false there anyway and a mutant removing this check is equivalent.
-  const phaseState = state.currentRoundState.currentPhaseState;
-  if (isNone(phaseState)) {
+  const phaseState = findCurrentPhaseState(state);
+  if (phaseState === undefined) {
     return false;
   }
 

@@ -1,5 +1,8 @@
 // The phase in progress. A named getter throws unless that phase is current.
 export { getCurrentPhaseState } from './phases';
+
+// That phase, `undefined` before the first one begins.
+export { findCurrentPhaseState } from './phases';
 export { getPlayCardsPhaseState } from './phases';
 export { getMoveCommandersPhaseState } from './phases';
 export { getMoveCommandersStepAfter } from './phases';
@@ -34,12 +37,18 @@ export { getMovementResolutionState } from './commandResolution';
 // That resolution when the command is a ranged attack.
 export { getRangedAttackResolutionState } from './commandResolution';
 
+// That shot once both players have answered and its target and supporters are
+// named, before its result is written.
+export { getRangedAttackResolutionReadyForAttackCalculation } from './commandResolution';
+export type { RangedAttackReadyForAttackCalculation } from './commandResolution';
+
 // Those same readings, `undefined` when no order is under way.
 export { findCurrentCommandResolutionState } from './commandResolution';
 export { findMovementResolutionState } from './commandResolution';
 export { findRangedAttackResolutionState } from './commandResolution';
 
 // The melee currently being resolved.
+export { areBothMeleeAppliesWritten } from './meleeResolution';
 export { getMeleeAppliesInResolutionOrder } from './meleeResolution';
 export { getMeleeResolutionState } from './meleeResolution';
 export { getMeleeCombatants } from './meleeResolution';
@@ -100,6 +109,7 @@ export type { AttackApplyStage } from './combatOutcomes';
 
 // Attack-apply for one side of the current melee.
 export { getMeleeAttackApplyState } from './combatOutcomes';
+export { findMeleeAttackApplyState } from './combatOutcomes';
 
 // The defender whose melee attack-apply is still open, initiative first.
 export {
@@ -130,6 +140,9 @@ export { getMeleeRoutState } from './combatOutcomes';
 export { getRangedAttackReverseState } from './combatOutcomes';
 export { getMeleeReverseState } from './combatOutcomes';
 
+// The reverse this player's unit is owed, where a caller knows there is one.
+export { getReverseState } from './combatOutcomes';
+
 // The melee retreat whose destination is chosen and whose move is not finished.
 export { findRetreatAwaitingChoice } from './combatOutcomes';
 export { findRetreatAwaitingMove } from './combatOutcomes';
@@ -139,6 +152,9 @@ export {
 } from './combatOutcomes';
 export { findRetreatLocation } from './combatOutcomes';
 export type { RetreatLocation, RetreatSource } from './combatOutcomes';
+
+// That retreat and its parent, where a caller knows there is one.
+export { getRetreatLocation } from './combatOutcomes';
 
 // Retreat on the current front engagement.
 export { getFrontEngagementRetreatState } from './combatOutcomes';

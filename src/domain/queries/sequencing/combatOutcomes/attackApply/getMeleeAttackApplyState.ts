@@ -1,14 +1,11 @@
 import type { AttackApplyState, GameState } from '@game';
 import { throwIfPending } from '@utils';
-import { hasInitiative } from '@queries/player';
 import { getMeleeResolutionState } from '@queries/sequencing/meleeResolution/getMeleeResolutionState';
+import { findMeleeAttackApplyState } from './findMeleeAttackApplyState';
 
 /**
  * The apply of the attack on one player's unit in the melee being resolved:
  * the result that unit takes.
- * TODO(composition): the defender-to-slot ternary below is also written
- * inline in the two melee routers here and in four `@transforms` updaters.
- * Settled by a total `find` variant the routers can share.
  * Assumes we're in resolveMelee phase with a melee resolution state
  * (validation should happen elsewhere).
  *
@@ -24,9 +21,11 @@ export function getMeleeAttackApplyState(
   const meleeState = getMeleeResolutionState(state);
   // The slots are named for whose unit holds the result, so the owner picks
   // the slot.
-  const attackApplyState = hasInitiative(state, defendingPlayer)
-    ? meleeState.attackOnFirstPlayerApplyState
-    : meleeState.attackOnSecondPlayerApplyState;
+  const attackApplyState = findMeleeAttackApplyState(
+    state,
+    meleeState,
+    defendingPlayer,
+  );
   // Both sides' attacks are measured together, so a caller reaching for one
   // before it is written is out of sequence.
   const opened = throwIfPending(

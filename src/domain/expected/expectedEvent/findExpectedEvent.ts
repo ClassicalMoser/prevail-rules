@@ -1,8 +1,8 @@
 import type { ExpectedEventInfo } from '@events';
 import type { GameState } from '@game';
-import { isNone, isResolved } from '@utils';
+import { isResolved } from '@utils';
 import {
-  getCurrentPhaseState,
+  findCurrentPhaseState,
   findGameOverWinner,
   isChoosingCardsInSecret,
 } from '@queries';
@@ -56,23 +56,17 @@ export function findExpectedEvent(
     return gameOver;
   }
 
-  // TODO(composition): the round's phase slot is read here directly, to tell
-  // setup from play; DESIGN.md has only a query walk the state. A
-  // `findCurrentPhaseState` in @queries, answering `undefined` before the
-  // first phase, would settle it (isChoosingCardsInSecret walks the same slot).
-  const rawPhase = state.currentRoundState.currentPhaseState;
+  const phaseState = findCurrentPhaseState(state);
 
   // Before the first phase it is round 0, setup: the side holding the
   // initiative places its army, then the other, and then the first round
   // begins (§3.5.4).
   let info: ExpectedEventInfo;
-  if (isNone(rawPhase)) {
+  if (phaseState === undefined) {
     info = getExpectedSetupEvent(state);
   } else {
     // In a round, the five phases each keep their own order of play (§4), so
     // each phase's own sequencer says what comes next within it.
-    const phaseState = getCurrentPhaseState(state);
-
     switch (phaseState.phase) {
       // Phase 1: both players choose a card face down, then the reveal (§4.1).
       case 'playCards': {

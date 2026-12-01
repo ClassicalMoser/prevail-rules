@@ -4,11 +4,10 @@ import {
   RESOLVE_RANGED_ATTACK_EFFECT_TYPE,
 } from '@events';
 import type { ResolveRangedAttackEvent } from '@events';
-import { isResolved, throwIfPending } from '@utils';
 import {
   applyAttackValue,
   getRawUnitStat,
-  getRangedAttackResolutionState,
+  getRangedAttackResolutionReadyForAttackCalculation,
   modifiersFromCompletedCommitment,
 } from '@queries';
 /**
@@ -33,51 +32,16 @@ import {
 export function generateResolveRangedAttackEvent(
   state: GameState,
 ): ResolveRangedAttackEvent {
-  // The shot under way; asking outside a Shoot order throws there.
-  const rangedAttackState = getRangedAttackResolutionState(state);
-
-  // TODO(composition): the three guards below are the shot's twin of
-  // `getMeleeResolutionReadyForAttackCalculation`, which the melee sibling
-  // asks, written inline here. A ranged reader beside it in @queries
-  // sequencing would settle it, and give the target and supporters below one
-  // place to be narrowed.
-
-  // Both commitments must be resolved before calculating attack
-  // The shooter commits before it aims, and the target's owner after the
-  // target is named (§4.3.11 steps 2 and 5, §7.4.5); the shot is measured
-  // only once both have committed a card or declined.
-  if (rangedAttackState.attackingCommitment.commitmentType === 'pending') {
-    throw new Error('Attacking commitment is still pending');
-  }
-
-  if (rangedAttackState.defendingCommitment.commitmentType === 'pending') {
-    throw new Error('Defending commitment is still pending');
-  }
-
-  // Attack apply state should not exist yet (this procedure creates it)
-  // A shot is measured once; its result is already written if the apply is.
-  if (isResolved(rangedAttackState.attackApplyState)) {
-    throw new Error('Attack apply state already exists');
-  }
+  // The shot, once both players have answered and the target and supporters
+  // are named, and before its result is written; asking out of turn throws
+  // there. The shooter commits before it aims, and the target's owner after
+  // the target is named (§4.3.11 steps 2 and 5, §7.4.5), so a shot is
+  // measured only once both have committed a card or declined, and only once.
+  const { defendingUnit, rangedAttackState, supportingUnits } =
+    getRangedAttackResolutionReadyForAttackCalculation(state);
 
   // The shooter, named first (§4.3.11 step 1).
   const { attackingUnit } = rangedAttackState;
-
-  // The target and supporters are named before the target's owner commits
-  // (§4.3.11 steps 3–5), and that commitment is complete, so they are
-  // written by now.
-  const defendingUnit = throwIfPending(
-    rangedAttackState.defendingUnit,
-    'The target of the shot has not been named',
-  );
-  // TODO(composition): play writes the target and supporters together, before
-  // the defending commitment checked above, so these two throws are reached
-  // only from a state play cannot build. Settled with the ranged reader in
-  // the mark above.
-  const supportingUnits = throwIfPending(
-    rangedAttackState.supportingUnits,
-    'The supporters of the shot have not been named',
-  );
 
   // The shooter's one committed card counts for the whole shot (§7.4.5): an
   // Attack card adds to the blow; a Range card was already spent reaching

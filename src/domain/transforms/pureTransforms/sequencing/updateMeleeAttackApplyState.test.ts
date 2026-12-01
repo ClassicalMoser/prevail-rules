@@ -58,4 +58,16 @@ describe('updateMeleeAttackApplyState function', () => {
     expect(melee.attackOnSecondPlayerApplyState).toBe(done);
     expect(melee.attackOnFirstPlayerApplyState).toBe(onBlack);
   });
+
+  it('throws outside Phase 4, where no melee is fought', () => {
+    // The round has not entered a phase, so there is no melee to write to.
+    const state = createEmptyGameState('standard');
+    const done = createAttackApplyStateWithNothingDue(blackUnit, {
+      completed: true,
+    });
+
+    expect(() => updateMeleeAttackApplyState(state, 'black', done)).toThrow(
+      'Not in resolveMelee phase',
+    );
+  });
 });

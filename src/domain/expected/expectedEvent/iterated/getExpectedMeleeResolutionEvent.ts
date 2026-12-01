@@ -1,12 +1,12 @@
 import type { ExpectedEventInfo } from '@events';
 import type { GameState, MeleeResolutionState } from '@game';
 import {
+  areBothMeleeAppliesWritten,
   attackApplyStages,
   findNextMeleeAttackApplyToClose,
   findPlayerOwingMeleeCommitment,
   getMeleeAppliesInResolutionOrder,
 } from '@queries';
-import { isPending } from '@utils';
 import {
   getExpectedAttackApplyEvent,
   findExpectedAttackApplyStageEvent,
@@ -33,11 +33,6 @@ export function getExpectedMeleeResolutionEvent(
   // A fought melee is cleared from the phase by completeMeleeResolution, so
   // the phase sequencer never hands over one that is over.
 
-  // Each unit's results, measured on it by the other's blow; 'pending' until
-  // the melee is fought.
-  const { attackOnFirstPlayerApplyState, attackOnSecondPlayerApplyState } =
-    meleeState;
-
   // Each player may commit a card before the attack values are counted, the first
   // player first and the second after (§7.2.2).
   const owingCommitment = findPlayerOwingMeleeCommitment(gameState, meleeState);
@@ -56,18 +51,9 @@ export function getExpectedMeleeResolutionEvent(
   // Melee is simultaneous (§7.2.1): both attack values are counted from the
   // board as it stands, before either unit is touched, so both results are
   // written by the one effect. A melee never has one written and the other
-  // waiting; checking either would do, and both are checked so that a
+  // waiting, and `areBothMeleeAppliesWritten` asks after both so that a
   // half-written melee is not taken for a fought one.
-  // Since the two are never apart, `||` and `&&` answer alike here, so a
-  // mutant swapping them is equivalent.
-  // TODO(composition): "both melee applies are written" is spelled out here,
-  // in getAttackApplyToClose and in findNextMeleeAttackApplyToClose (as fewer
-  // than two applies in resolution order). One query in @queries
-  // sequencing/meleeResolution, asked by all three, would settle it.
-  if (
-    isPending(attackOnFirstPlayerApplyState) ||
-    isPending(attackOnSecondPlayerApplyState)
-  ) {
+  if (!areBothMeleeAppliesWritten(meleeState)) {
     const resolveMelee: ExpectedEventInfo = {
       actionType: 'gameEffect',
       effectType: 'resolveMelee',

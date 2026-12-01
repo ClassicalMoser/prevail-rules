@@ -40,6 +40,9 @@ export { unitMatchesSupport } from './unitMatchesSupport';
 // A unit as the reserve holds it, before it deploys.
 export { getReservedUnit } from './getReservedUnit';
 
+// Units of one side still in reserve, before they deploy.
+export { getPlayerUnitsInReserve } from './getPlayerUnitsInReserve';
+
 // Units of one side currently on the board.
 export { getPlayerUnitsOnBoard } from './getPlayerUnitsOnBoard';
 

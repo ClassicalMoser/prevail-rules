@@ -530,6 +530,7 @@ export {
 // Where a unit stands: a placement walked along a path, step and turn, as
 // geometry only, and equality of placements and paths.
 export {
+  derivePlacementKey,
   findPlacementAfterPath,
   getPlacementAfterPath,
   isSameMovePath,
@@ -794,6 +795,7 @@ export {
   updateCleanupStep,
   updatePlayCardsStep,
   updateRallyResolutionState,
+  completeRallyResolution,
   updateRetreatRoutState,
   updateRetreatState,
   updateReverseState,

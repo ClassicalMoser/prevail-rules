@@ -32,6 +32,9 @@ export { getRetreatAwaitingRout } from './getRetreatAwaitingRout';
 export type { RetreatLocation, RetreatSource } from './findRetreatLocation';
 export { findRetreatLocation } from './findRetreatLocation';
 
+// Throws when they are not retreating; with the parent holding it.
+export { getRetreatLocation } from './getRetreatLocation';
+
 // `undefined` when they are not retreating.
 export { findRetreatState } from './findRetreatState';
 

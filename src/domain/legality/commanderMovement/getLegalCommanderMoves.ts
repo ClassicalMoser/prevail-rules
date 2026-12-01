@@ -1,7 +1,7 @@
 import type { PlayerSide } from '@entities';
 import type { Coordinate } from '@ruleValues';
 import type { GameState } from '@game';
-import { getBoardSpace } from '@queries';
+import { isCommanderStandingOnSpace } from '@queries';
 import { COMMANDER_MOVE_DISTANCE } from '@ruleValues';
 import { exploreCommanderMoves } from './exploreCommanderMoves';
 
@@ -36,12 +36,14 @@ export function getLegalCommanderMoves(
   // Before exploring, ensure the starting position contains the player's commander
   // Get the board state
   const board = gameState.boardState;
-  // Get the space at the starting position
-  const space = getBoardSpace(board, startingPosition);
-  // Get the commander
+  // Get the commander on the space at the starting position
   // A move starts where the side's own commander stands; asked from anywhere
   // else, the caller has the wrong space, and there is no move to offer.
-  const containsCommander = space.commanders.includes(playerSide);
+  const containsCommander = isCommanderStandingOnSpace(
+    board,
+    startingPosition,
+    playerSide,
+  );
   if (!containsCommander) {
     throw new Error('Starting position does not contain specified commander');
   }

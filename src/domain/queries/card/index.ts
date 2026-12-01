@@ -10,6 +10,12 @@ export { getCardInPlay } from './getCardInPlay';
 // The card on top of a player's discard pile, readable in every view.
 export { getTopDiscardedCard } from './getTopDiscardedCard';
 
+// The cards a player has played, face up in every view; a rally burns from them.
+export { getPlayedCards } from './getPlayedCards';
+
+// Whether one player has a card waiting face down, even where it cannot be read.
+export { hasPlayerChosenCard } from './hasPlayerChosenCard';
+
 // Whether both players have a card waiting to be revealed.
 export { haveBothPlayersChosenCards } from './haveBothPlayersChosenCards';
 

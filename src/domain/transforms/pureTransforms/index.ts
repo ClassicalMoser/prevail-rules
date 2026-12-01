@@ -58,6 +58,7 @@ export {
   updatePlayCardsStep,
   updateRallyResolutionState,
   updateReverseState,
+  completeRallyResolution,
   settleRout,
   updateRoutState,
   updateFrontEngagementResolutionState,

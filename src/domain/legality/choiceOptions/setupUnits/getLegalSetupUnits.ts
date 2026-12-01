@@ -1,7 +1,7 @@
 import type { PlayerSide, UnitInstance } from '@entities';
 import type { Coordinate } from '@ruleValues';
 import type { GameState } from '@game';
-import { getBoardSpace, hasNoUnit, isFriendlyUnit } from '@queries';
+import { getBoardSpace, getPlayerUnitsInReserve, hasNoUnit } from '@queries';
 
 import { getSetupZoneCoordinates } from './getSetupZoneCoordinates';
 
@@ -47,14 +47,7 @@ export function getLegalSetupUnits<S extends GameState>(
 ): LegalSetupUnits {
   // Before deployment the whole army waits in reserve; what is still there is
   // what this side has left to place.
-  // TODO(composition): "this side's units in reserve" is also filtered by
-  // hand in `getExpectedSetupEvent` and `findWinnerFromNoUnits`. Settle with
-  // one reader in `@queries` that all three ask.
-  const units = gameState.reservedUnits.filter((unit) => {
-    // Only this player's reserved units remain to place.
-    const belongsToPlayer = isFriendlyUnit(unit, player);
-    return belongsToPlayer;
-  });
+  const units = getPlayerUnitsInReserve(gameState, player);
 
   // The sequencer asks only a side with units still in reserve (§3.5).
   if (units.length === 0) {

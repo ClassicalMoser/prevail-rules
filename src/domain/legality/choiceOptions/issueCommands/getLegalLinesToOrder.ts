@@ -137,7 +137,8 @@ export function getLinesOrderRefusalReason(
 
   // Otherwise the list is not the whole of that line: an order to a line
   // commands every unit between its ends, with none skipped or added.
-  if (!listsWholeLine(line, units)) {
+  const lineUnits = line.units.map((member) => member.unit);
+  if (!listsWholeLine(lineUnits, units)) {
     return 'The units listed are not every unit of the line between its ends, in rank order';
   }
 

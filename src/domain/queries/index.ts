@@ -19,6 +19,7 @@ export {
   getBoardSpace,
   findCommanderSpace,
   getCommanderSpace,
+  isCommanderStandingOnSpace,
   getDiagonallyAdjacentSpaces,
   getFlankingSpaces,
   findForwardSpace,
@@ -53,6 +54,7 @@ export {
   isSameCard,
   isSameCardValue,
   calculateInitiative,
+  hasPlayerChosenCard,
   haveBothPlayersChosenCards,
   findCardInPlay,
   getCardInPlay,
@@ -60,6 +62,7 @@ export {
   findOwnedPlayerCardState,
   getOwnedPlayerCardState,
   getTopDiscardedCard,
+  getPlayedCards,
   modifiersFromCompletedCommitment,
   isCommitmentChoiceType,
 } from './card';
@@ -71,6 +74,7 @@ export {
   getFrontEngagementStateFromMovement,
   findFrontEngagementStateFromMovement,
   findRearEngagementStateFromMovement,
+  getFrontEngagementDefender,
   getFrontEngagementStage,
   getFlankEngagementStateFromMovement,
   getRearEngagementStateFromMovement,
@@ -115,12 +119,15 @@ export {
 // The other seat.
 export { getOtherPlayer } from './player';
 export { hasInitiative } from './player';
+// The two sides in the order their units suffer an attack's results.
+export { getPlayersInResolutionOrder } from './player';
 // Whether a side is among those the next choice is asked of.
 export { isSideAsked } from './player';
 
 // Where the turn is, and the substep currently in progress.
 export {
   getCurrentPhaseState,
+  findCurrentPhaseState,
   getPlayCardsPhaseState,
   getMoveCommandersPhaseState,
   getMoveCommandersStepAfter,
@@ -138,9 +145,11 @@ export {
   getCurrentCommandResolutionState,
   getMovementResolutionState,
   getRangedAttackResolutionState,
+  getRangedAttackResolutionReadyForAttackCalculation,
   findCurrentCommandResolutionState,
   findMovementResolutionState,
   findRangedAttackResolutionState,
+  areBothMeleeAppliesWritten,
   getMeleeAppliesInResolutionOrder,
   getMeleeResolutionState,
   getMeleeCombatants,
@@ -167,6 +176,7 @@ export {
   getAttackApplyAwaitingOpen,
   getAttackApplyStateOfPlayer,
   getMeleeAttackApplyState,
+  findMeleeAttackApplyState,
   findNextMeleeAttackApplyToClose,
   getAttackApplyToClose,
   getReverseStateFromAttackApply,
@@ -178,11 +188,13 @@ export {
   getMeleeRoutState,
   getRangedAttackReverseState,
   getMeleeReverseState,
+  getReverseState,
   findRetreatAwaitingChoice,
   findRetreatAwaitingMove,
   findRetreatAwaitingRout,
   getRetreatAwaitingRout,
   findRetreatLocation,
+  getRetreatLocation,
   getFrontEngagementRetreatState,
   findRetreatState,
   getRetreatState,
@@ -202,6 +214,7 @@ export type {
   RetreatSource,
   AttackApplyStage,
   MeleeCombatants,
+  RangedAttackReadyForAttackCalculation,
   RoutLocation,
 } from './sequencing';
 
@@ -212,6 +225,7 @@ export {
   getCurrentUnitStat,
   getRawUnitStat,
   getReservedUnit,
+  getPlayerUnitsInReserve,
   getPlayerUnitsOnBoard,
   getPlayerUnitsWithPlacementOnBoard,
   canBeOrdered,
@@ -232,6 +246,7 @@ export {
 // Whether two placements, or two units with their placements, are the same;
 // and where a path of steps and turns leaves a unit.
 export {
+  derivePlacementKey,
   findPlacementAfterPath,
   getPlacementAfterPath,
   isSameMovePath,
@@ -251,5 +266,6 @@ export {
   hasEnemyUnit,
   hasNoUnit,
   hasSingleUnit,
+  isUnengagedUnit,
   isAtPlacement,
 } from './unitPresence';

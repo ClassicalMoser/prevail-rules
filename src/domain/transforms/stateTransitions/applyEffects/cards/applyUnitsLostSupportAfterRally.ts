@@ -1,16 +1,14 @@
 import type { PlayerSide, UnitInstance } from '@entities';
-import type { CleanupPhaseState, GameState, RoutState } from '@game';
+import type { GameState, RoutState } from '@game';
 import { createOpenedRoutState } from '@factories';
 import {
-  getCleanupPhaseState,
-  getNextStepForResolveRally,
   getPlayerUnitsWithPlacementOnBoard,
   getRallyResolutionStateAwaitingUnitSupport,
   hasUnitInArray,
 } from '@queries';
 import {
+  completeRallyResolution,
   routUnit,
-  updateCleanupStep,
   updateRallyResolutionState,
 } from '@transforms/pureTransforms';
 
@@ -49,11 +47,8 @@ export function applyUnitsLostSupportAfterRally<S extends GameState>(
   uncoveredUnits: readonly UnitInstance[],
 ): S {
   // The rally whose support check this is: the cards are back in hand and the
-  // check has not been made yet. The step after this player's rally is read
-  // now, before anything changes, for the case where nothing routs.
-  const phaseState = getCleanupPhaseState(state);
+  // check has not been made yet.
   const rallyState = getRallyResolutionStateAwaitingUnitSupport(state, player);
-  const defaultNextStep = getNextStepForResolveRally(state);
 
   // The uncovered units as the board holds them, so the routed list and the
   // rout carry the state's own copy of each unit, not the caller's. Only the
@@ -84,33 +79,30 @@ export function applyUnitsLostSupportAfterRally<S extends GameState>(
       : 'bypassed';
 
   // The check is made: the rally records who lost their place, and the rout
-  // that costs, if any. With nothing to pay the rally is over now; with a
-  // rout open, `settleRout` closes it once the Morale is paid.
+  // that costs, if any. It stays open here either way; what ends it is below.
   const updatedRallyState = {
     ...rallyState,
-    completed: unitsToRout.length === 0,
+    completed: false,
     routState,
     unitsLostSupport: unitsToRout.map((u) => u.unit),
   };
 
-  // Stay on this step while a rout is open; otherwise advance cleanup.
-  // An open rout keeps this player's rally going until its Morale is paid,
-  // all before the second player decides (§10.3.6); `settleRout` moves
-  // Cleanup on then. With nothing to pay, the rally is over now.
-  // TODO(composition): the no-rout advance repeats `closeRally` in
-  // `settleRout` (the rally closed, then `getNextStepForResolveRally`).
-  // Settle by one writer for "this rally is over" that both call.
-  const finalNextStep: CleanupPhaseState['step'] =
-    unitsToRout.length > 0 ? phaseState.step : defaultNextStep;
-
-  // The rally written back in its player's slot, then the step.
+  // The rally written back in its player's slot.
   const withRally = updateRallyResolutionState(
     newState,
     player,
     updatedRallyState,
   );
-  const advanced = updateCleanupStep(withRally, finalNextStep);
 
-  // The army that is left, and either the rout to pay or the next rally.
-  return advanced;
+  // An open rout keeps this player's rally going until its Morale is paid,
+  // all before the second player decides (§10.3.6); `settleRout` ends it
+  // then. With nothing to pay, the rally is over now.
+  if (unitsToRout.length > 0) {
+    // The army that is left, and the rout to pay.
+    return withRally;
+  }
+  const finished = completeRallyResolution(withRally);
+
+  // The army that is left, and the next rally.
+  return finished;
 }

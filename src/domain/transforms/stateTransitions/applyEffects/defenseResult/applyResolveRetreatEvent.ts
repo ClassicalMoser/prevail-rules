@@ -1,8 +1,8 @@
 import type { ResolveRetreatEvent } from '@events';
 import type { GameState, RetreatState } from '@game';
 import {
-  getBoardSpace,
-  findRetreatLocation,
+  getRetreatLocation,
+  isCommanderStandingOnSpace,
   getPlacementAfterPath,
   getPositionOfUnit,
 } from '@queries';
@@ -48,17 +48,13 @@ export function applyResolveRetreatEvent<S extends GameState>(
   // A commander standing with the retreating unit always goes with it
   // (§9.1.8). Only the unit's own commander: an enemy commander that rode
   // into this space is with its own unit, and stays.
-  // TODO(composition): whether a side's commander stands in a space is read
-  // as `commanders.includes(side)` here, in `defeatCommanderWithRoutedUnit`,
-  // `getLegalCommanderMoves` and `isValidMoveUnitEvent`. Settled by one
-  // `@queries` reader for "this side's commander stands here", or by reading
-  // `findCommanderSpace` against the unit's space.
   const retreatingSide = event.unit.playerSide;
   const startCoordinate = standing.coordinate;
-  const commanderWithUnit = getBoardSpace(
+  const commanderWithUnit = isCommanderStandingOnSpace(
     state.boardState,
     startCoordinate,
-  ).commanders.includes(retreatingSide);
+    retreatingSide,
+  );
   const withCommander = commanderWithUnit
     ? moveCommanderOnBoard(unitMoved, retreatingSide, landing.coordinate)
     : unitMoved;
@@ -66,15 +62,9 @@ export function applyResolveRetreatEvent<S extends GameState>(
   // The retreat being finished, and the parent holding it.
   // The parent matters: a front engagement the defender gave ground to ends
   // with the retreat, and an attack's apply does not.
-  // TODO(composition): this hand-rolls a `get` over `findRetreatLocation`;
-  // `getRetreatState` throws the same message but drops the parent. Settled
-  // by a `getRetreatLocation` in `@queries`.
-  const location = findRetreatLocation(state, retreatingSide);
   // A retreat is resolved only after it was opened, so a player with none
   // open is a fault in the sequence, not a state of the game.
-  if (location === undefined) {
-    throw new Error(`No retreat is in play for ${retreatingSide}`);
-  }
+  const location = getRetreatLocation(state, retreatingSide);
 
   // Mark retreat as completed
   // The unit has fallen back; nothing more is owed in this retreat.

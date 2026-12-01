@@ -2,12 +2,10 @@ import type { OpenRetreatFromEngagementEvent } from '@events';
 import type { GameState } from '@game';
 import { createOpenedRetreatState } from '@factories';
 import {
-  findPlayerUnitWithPosition,
+  getFrontEngagementDefender,
   getFrontEngagementStateFromMovement,
-  getMovementResolutionState,
-  getOtherPlayer,
 } from '@queries';
-import { throwIfPending, throwIfUndefined } from '@utils';
+import { throwIfPending } from '@utils';
 import { updateFrontEngagementResolutionState } from '@transforms/pureTransforms';
 
 /**
@@ -31,35 +29,12 @@ export function applyOpenRetreatFromEngagementEvent<S extends GameState>(
   const engagementState = getFrontEngagementStateFromMovement(state);
 
   // The defender still stands in the space the move ends in, sharing it
-  // with the engaging unit; it is the other side's unit there.
-  // TODO(composition): this finding of the defender, from the move's end
-  // space and the other side, is written again in
-  // `generateResolveEngageRetreatOptionEvent`, throws and all. Settle with
-  // one `@queries` reader for the defender of the front engagement under
-  // way, asked by both.
-  const { movingUnit: engagingUnit, targetPlacement } =
-    getMovementResolutionState(state);
-  const engagedSpace = throwIfPending(
-    targetPlacement,
-    'The move has not been written yet',
-  );
-
-  // The defender was already in the space when the engaging unit walked in
-  // (§6.1.3), so it is the other side's.
-  const defendingSide = getOtherPlayer(engagingUnit.playerSide);
-  const found = findPlayerUnitWithPosition(
-    state.boardState,
-    engagedSpace.coordinate,
-    defendingSide,
-  );
-
+  // with the engaging unit; it is the other side's unit there, and it was
+  // already in the space when the engaging unit walked in (§6.1.3).
   // A front engagement leaves both units in the space until the defender
   // falls back (§6.3.2), so a space without the defender is a fault in
-  // whatever wrote the board.
-  const defender = throwIfUndefined(
-    found,
-    'No defender stands in the engaged space',
-  );
+  // whatever wrote the board, and the getter throws.
+  const defender = getFrontEngagementDefender(state);
 
   // The retreats were worked out when the retreat option was resolved. A
   // defender with nowhere to fall back to stands, and no retreat opens for

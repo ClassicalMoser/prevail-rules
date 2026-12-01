@@ -19,6 +19,7 @@ export { isOpenSubstep } from './isOpenSubstep';
 // Attack-apply: on the ranged attack, or on either side of a melee.
 export { getRangedAttackApplyState } from './attackApply';
 export { getMeleeAttackApplyState } from './attackApply';
+export { findMeleeAttackApplyState } from './attackApply';
 export {
   attackApplyStages,
   getAttackApplyAwaitingOpen,
@@ -40,6 +41,7 @@ export { findRetreatAwaitingMove } from './retreat';
 export { findRetreatAwaitingRout, getRetreatAwaitingRout } from './retreat';
 export { findRetreatLocation } from './retreat';
 export type { RetreatLocation, RetreatSource } from './retreat';
+export { getRetreatLocation } from './retreat';
 export { findRetreatState } from './retreat';
 export { getRetreatState } from './retreat';
 
@@ -47,6 +49,7 @@ export { getRetreatState } from './retreat';
 export { getReverseStateFromAttackApply } from './reverse';
 export { getRangedAttackReverseState } from './reverse';
 export { getMeleeReverseState } from './reverse';
+export { getReverseState } from './reverse';
 export { getNextMeleeReverseState } from './reverse';
 
 // Rout: on an attack-apply, a rear engagement, a rally, or a retreat.

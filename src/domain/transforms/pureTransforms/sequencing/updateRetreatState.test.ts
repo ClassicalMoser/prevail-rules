@@ -152,7 +152,7 @@ describe('updateRetreatState function', () => {
     const between = createGameStateResolvingCommand('pending');
 
     expect(() => updateRetreatState(between, fellBack)).toThrow(
-      'No command resolution state found',
+      'No current command resolution state',
     );
   });
 
@@ -163,7 +163,7 @@ describe('updateRetreatState function', () => {
     );
 
     expect(() => updateRetreatState(playingCards, fellBack)).toThrow(
-      'Retreat state update not expected in phase: playCards',
+      'Attack apply state not available in phase: playCards',
     );
   });
 });

@@ -1,6 +1,6 @@
 import type { ExpectedEventInfo } from '@events';
 import type { GameState } from '@game';
-import { getOtherPlayer, isFriendlyUnit } from '@queries';
+import { getOtherPlayer, getPlayerUnitsInReserve } from '@queries';
 
 /**
  * Round 0 is setup (`currentPhaseState === 'none'`). Each side places its whole
@@ -20,12 +20,7 @@ export function getExpectedSetupEvent(state: GameState): ExpectedEventInfo {
   for (const player of deploymentOrder) {
     // Before deployment a side's whole army waits in reserve, so a side with
     // anything still there has not yet placed its army (§3.5.1).
-    // TODO(composition): "this side's units in reserve" is also filtered by
-    // hand in `getLegalSetupUnits` and `findWinnerFromNoUnits`. Settle with
-    // one reader in `@queries` that all three ask.
-    const hasUnitsToPlace = state.reservedUnits.some((unit) =>
-      isFriendlyUnit(unit, player),
-    );
+    const hasUnitsToPlace = getPlayerUnitsInReserve(state, player).length > 0;
 
     // The first side in that order still holding a reserve places its whole
     // army now, in one choice; `getLegalSetupUnits` offers it the units and

@@ -8,11 +8,11 @@ import {
   findPositionOfUnit,
   isFriendlyUnit,
   getRemainingUnitsForPlayer,
+  isUnengagedUnit,
 } from '@queries';
 import { isResolved } from '@utils';
 
-import { isUnengagedUnit } from './canUnitRangedAttackTarget';
-import { getLegalRangedAttackTargets } from './getLegalRangedAttackOptions';
+import { getLegalRangedAttackTargets } from './getLegalRangedAttackTargets';
 
 /**
  * The units a Shoot order may shoot with next (`chooseShooter`, §4.3.11 step

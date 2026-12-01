@@ -7,7 +7,5 @@ export {
   getLegalShooterTargets,
   type LegalShooterTargets,
 } from './getLegalShooterTargets';
-export {
-  getLegalRangedAttackSupporters,
-  getLegalRangedAttackTargets,
-} from './getLegalRangedAttackOptions';
+export { getLegalRangedAttackTargets } from './getLegalRangedAttackTargets';
+export { getLegalRangedAttackSupporters } from './getLegalRangedAttackSupporters';

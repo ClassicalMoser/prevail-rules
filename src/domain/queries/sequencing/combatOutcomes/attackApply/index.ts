@@ -12,6 +12,9 @@ export { getAttackApplyStateOfPlayer } from './getAttackApplyStateOfPlayer';
 // Attack-apply for one side of the current melee.
 export { getMeleeAttackApplyState } from './getMeleeAttackApplyState';
 
+// The same, read off a melee already in hand; `'pending'` while not yet measured.
+export { findMeleeAttackApplyState } from './findMeleeAttackApplyState';
+
 // Selection. A rule of the game decides which candidate is answered about.
 
 // The melee attack-apply still to close, in the order the attacks take effect.

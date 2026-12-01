@@ -2,6 +2,8 @@
 export { hasNoUnit } from './hasNoUnit';
 export { hasSingleUnit } from './hasSingleUnit';
 export { hasEngagedUnits } from './hasEngagedUnits';
+// Whether a unit stands alone in its space, free of any fight.
+export { isUnengagedUnit } from './isUnengagedUnit';
 
 export { hasEnemyUnit } from './hasEnemyUnit';
 export { isAtPlacement } from './isAtPlacement';

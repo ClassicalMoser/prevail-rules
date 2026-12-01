@@ -10,6 +10,9 @@ export { getRangedAttackReverseState } from './getRangedAttackReverseState';
 // Reverse on one side of the melee's apply.
 export { getMeleeReverseState } from './getMeleeReverseState';
 
+// Reverse this player's unit is owed, whichever attack turned it; throws when it has none.
+export { getReverseState } from './getReverseState';
+
 // Selection. A rule of the game decides which candidate is answered about.
 
 // TODO(misleading): a melee turns the second player's unit first (§7.5.6), not

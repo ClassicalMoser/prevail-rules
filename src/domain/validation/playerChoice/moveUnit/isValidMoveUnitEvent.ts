@@ -2,7 +2,7 @@ import type { ValidationResult } from '@utils';
 import type { MoveUnitEvent } from '@events';
 import type { GameState } from '@game';
 import {
-  getBoardSpace,
+  isCommanderStandingOnSpace,
   getMovementResolutionState,
   getUnitWithPlacementOnBoard,
   isFriendlyUnit,
@@ -64,13 +64,13 @@ export function isValidMoveUnitEvent(
 
   // Only a commander standing in the unit's space may move with it; one
   // standing anywhere else moves only in Phase 2 (§4.3.10).
-  // TODO(composition): whether a side's commander stands in a space is read
-  // off the space's `commanders` here, in getLegalCommanderMoves,
-  // applyResolveRetreatEvent and defeatCommanderWithRoutedUnit. Settled by
-  // one `@queries` reader all four ask.
   if (event.moveCommander) {
-    const space = getBoardSpace(state.boardState, mover.placement.coordinate);
-    if (!space.commanders.includes(event.player)) {
+    const riderStands = isCommanderStandingOnSpace(
+      state.boardState,
+      mover.placement.coordinate,
+      event.player,
+    );
+    if (!riderStands) {
       const noRider: ValidationResult = {
         errorReason: `Cannot move commander with unit: commander not at ${mover.placement.coordinate}`,
         result: false,

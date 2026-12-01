@@ -44,6 +44,8 @@ export { updateMoveCommandersStep } from './updateMoveCommandersStep';
 // A player starts carrying out their orders, and finishes them.
 export { beginResolvingCommands } from './beginResolvingCommands';
 export { finishResolvingCommands } from './finishResolvingCommands';
+// A rally over, and cleanup moved on from it.
+export { completeRallyResolution } from './completeRallyResolution';
 // A rout written where it sits, and once paid, what it held open closed.
 export { settleRout } from './settleRout';
 // A rout written where it sits, and nothing else.

@@ -1,3 +1,4 @@
+import { derivePlacementKey } from '@queries';
 import type { MoveResult } from '../explore';
 import { compareMoveSize } from './compareMoveSize';
 
@@ -25,7 +26,10 @@ export function getSmallestMovePerEnding(
   const smallest = new Map<string, MoveResult>();
 
   for (const move of moves) {
-    const ending = `${move.placement.coordinate}|${move.placement.facing}`;
+    const ending = derivePlacementKey(
+      move.placement.coordinate,
+      move.placement.facing,
+    );
     const kept = smallest.get(ending);
 
     // The first way found to an ending is kept until a smaller one turns up.

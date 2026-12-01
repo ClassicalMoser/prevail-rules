@@ -175,21 +175,16 @@ export function findLegalLine(
  * that skips a unit between the ends, or adds one beyond them, is not the
  * line.
  *
- * TODO(composition): isValidIssueCommandsEvent keeps its own `isSameLine`,
- * which makes this same comparison of a list against an offered line, read
- * either way. Settled by the validator calling this one, or by this one
- * going if only the refusal reason needs it.
- *
- * @param line - The legal line the list's two ends name
+ * @param lineUnits - The units of the legal line the list's two ends name, in
+ * rank order
  * @param units - The units the order lists
  * @returns Whether the list is that line's units, read one way or the other
  */
 export function listsWholeLine(
-  line: LegalLine,
+  lineUnits: readonly UnitInstance[],
   units: readonly UnitInstance[],
 ): boolean {
   // A list of another length cannot be the line.
-  const lineUnits = line.units.map((member) => member.unit);
   if (lineUnits.length !== units.length) {
     return false;
   }

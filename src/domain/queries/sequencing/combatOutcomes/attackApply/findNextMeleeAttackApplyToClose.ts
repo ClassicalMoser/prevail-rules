@@ -1,4 +1,5 @@
 import type { AttackApplyState, MeleeResolutionState } from '@game';
+import { areBothMeleeAppliesWritten } from '@queries/sequencing/meleeResolution/areBothMeleeAppliesWritten';
 import { getMeleeAppliesInResolutionOrder } from '@queries/sequencing/meleeResolution/getMeleeAppliesInResolutionOrder';
 
 /**
@@ -18,11 +19,11 @@ export function findNextMeleeAttackApplyToClose(
   meleeState: MeleeResolutionState,
 ): AttackApplyState | undefined {
   // Resolution order only applies once both applies have been opened.
-  const appliesInOrder = getMeleeAppliesInResolutionOrder(meleeState);
-  if (appliesInOrder.length < 2) {
+  if (!areBothMeleeAppliesWritten(meleeState)) {
     // One side's attack is not yet measured, so neither can close.
     return undefined;
   }
+  const appliesInOrder = getMeleeAppliesInResolutionOrder(meleeState);
   // The first unit in that order whose results are not yet closed off, or
   // none once both are.
   return appliesInOrder.find((apply) => !apply.completed);

@@ -1,6 +1,9 @@
 // The two applies in the order their results take effect (§7.5.6).
 export { getMeleeAppliesInResolutionOrder } from './getMeleeAppliesInResolutionOrder';
 
+// Whether both units' blows have been measured, so each has an apply.
+export { areBothMeleeAppliesWritten } from './areBothMeleeAppliesWritten';
+
 // The melee currently being resolved.
 export { getMeleeResolutionState } from './getMeleeResolutionState';
 
