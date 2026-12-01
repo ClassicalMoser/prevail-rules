@@ -1,4 +1,5 @@
 import { createEmptyGameState } from '@factories';
+import { withLostUnplacedCommander } from '@testing';
 import { deployCommander } from '@transforms';
 
 import { findCommanderSpace } from './findCommanderSpace';
@@ -26,9 +27,14 @@ describe('findCommanderSpace function', () => {
     expect(findCommanderSpace('white', state)).toBeUndefined();
   });
 
-  // TODO(composition): no case pins the fallen commander, so the 'lost'
-  // check could be dropped unnoticed. `withLostCommander` falls through
-  // `defeatCommander`, which asks `getCommanderSpace` and so this subject,
-  // and the self-proof check refuses it. Settle with a fixture that files a
-  // lost commander without asking where it stood.
+  it('is nowhere for a commander lost with a routing unit', () => {
+    // White's commander has fallen (§4.2.8).
+    const state = withLostUnplacedCommander(
+      createEmptyGameState('standard'),
+      'white',
+    );
+
+    // A fallen commander stands nowhere, and the question is fair.
+    expect(findCommanderSpace('white', state)).toBeUndefined();
+  });
 });

@@ -6,16 +6,12 @@ import { PLAY_CARDS_PHASE } from '@game';
 import { getSingleUnitWithPlacementAtCoordinate } from '@queries';
 import {
   createGameState,
-  createIssueCommandsPhaseState,
   createTestCard,
   createTestCommand,
+  issuingCommands,
   replaceBoard,
 } from '@testing';
-import {
-  addCommanderToBoard,
-  updatePhaseState,
-  updatePlayerCardState,
-} from '@transforms';
+import { addCommanderToBoard, updatePhaseState } from '@transforms';
 
 import { isValidIssueCommandsEvent } from './isValidIssueCommandsEvent';
 
@@ -27,10 +23,6 @@ type UnitPlacementSpec = Parameters<typeof createGameState>[0][number];
  * Black, holding the initiative, on its own issuing step in Phase 3: its
  * card in play gives `command`, its units stand as `units` says, and its
  * commander stands on `commanderAt`.
- *
- * TODO(composition): getLegalIssueCommands.test.ts builds the same game
- * (`inIssueCommands`); a shared `@testing` fixture for a player on their
- * issuing step would serve both.
  */
 function blackIssuing(
   units: UnitPlacementSpec[],
@@ -47,19 +39,11 @@ function blackIssuing(
     addCommanderToBoard(placed.boardState, 'black', commanderAt),
   );
 
-  // Black's revealed card lies in play, giving the command under test.
-  const withCard = updatePlayerCardState(withCommander, 'black', {
-    ...withCommander.cardState.black,
-    inPlay: { ...createTestCard(), command },
+  // Phase 3, on Black's issuing step, with Black's revealed card in play
+  // giving the command under test.
+  const issuing = issuingCommands(withCommander, 'firstPlayerIssueCommands', {
+    black: { ...createTestCard(), command },
   });
-
-  // Phase 3, on Black's issuing step.
-  const issuing = updatePhaseState(
-    withCard,
-    createIssueCommandsPhaseState({
-      step: 'firstPlayerIssueCommands',
-    }),
-  );
   return issuing;
 }
 

@@ -45,6 +45,9 @@ export { withReservedUnits } from './withReservedUnits';
 // A game state with one side's commander defeated.
 export { withLostCommander } from './withLostCommander';
 
+// A game state with one side's commander lost without ever standing on the board.
+export { withLostUnplacedCommander } from './withLostUnplacedCommander';
+
 // Phase and substep shells, and games in Phase 3 or 4 around them.
 export {
   createAttackApplyStateWithNothingDue,
@@ -80,6 +83,7 @@ export { withRoutOwing } from './withRoutOwing';
 export {
   applyEffectsUntilChoice,
   createPlayableGame,
+  issuingCommands,
   readyToAimShot,
   readyToWriteMove,
   resolvingMoveOrder,
