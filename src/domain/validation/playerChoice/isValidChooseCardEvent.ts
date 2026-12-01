@@ -4,18 +4,14 @@ import type { GameState } from '@game';
 import { getLegalChooseCardOptions } from '@legality';
 import { isSameCard, isSameCardValue } from '@queries';
 
-// TODO(misleading): the JSDoc says a wrong phase or step yields an empty
-// option list and so a refusal with no throw. `getLegalChooseCardOptions`
-// throws off the chooseCards step, and the entry point turns that into the
-// refusal; only a player who has already chosen gets an empty offer. Settled
-// by rewording the second paragraph to say so.
 /**
  * Validates whether a ChooseCardEvent is among the legal choose-card options
  * for the current game state (typically authoritative on the engine).
  *
- * Membership is against {@link getLegalChooseCardOptions}: wrong phase/step or
- * an already-committed player yields an empty option list, so this returns
- * `result: false` with a “not a legal choice” reason (no throw).
+ * Membership is against {@link getLegalChooseCardOptions}: an already-committed
+ * player gets an empty option list, so this returns `result: false` with a
+ * “not a legal choice” reason. Off the chooseCards step that function throws,
+ * and the entry point turns the throw into a refusal.
  *
  * @param event - The choose card event to validate
  * @param state - The current game state

@@ -53,14 +53,12 @@ const bothDecline = {
 } as const;
 
 /**
- * `resolveMelee` compares strike vs retreat at a shared cell and sets rout/retreat
- * booleans. Commitments must be resolved first; the board must hold both combatants
+ * `resolveMelee` compares each unit's attack value (support included) against the other
+ * unit's Retreat, Reverse and Rout thresholds (§7.2.2 step 4) at a shared cell and sets
+ * rout/reverse/retreat booleans. Commitments must be resolved first; the board must hold both combatants
  * at the melee coordinate. The event carries only those results; where a
  * retreat may go is worked out when that retreat opens.
  */
-// TODO(misleading): each attack value is compared against all three of the
-// other unit's thresholds, Reverse included (§7.2.2 step 4), and support adds
-// to it, not only "strike vs retreat". Settle by naming the three thresholds.
 describe('generateResolveMeleeEvent function', () => {
   it("measures each unit's attack against the other unit's thresholds, both at once", () => {
     // White's cavalry (Attack 4; Retreat 3, Reverse 5, Rout 7) and Black's

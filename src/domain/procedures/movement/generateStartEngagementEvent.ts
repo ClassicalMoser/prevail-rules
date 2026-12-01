@@ -55,7 +55,7 @@ export function generateStartEngagementEvent(
   const engagementType = findEngagementType(engagingFacing, defendingFacing);
   // Rear, flank and front cover six of the eight ways two facings can meet.
   // The other two, 45° off head-on, cannot happen: a front approach squares
-  // up head-on as part of the engaging move (§6.2.3, `getEngagementEndFacing`).
+  // up head-on as part of the engaging move (§6.2.3, `findEngagementEndFacing`).
   // Reaching them means that guarantee broke.
   if (engagementType === undefined) {
     throw new Error(

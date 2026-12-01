@@ -119,6 +119,6 @@ describe('moveBothInPlayToPlayed function', () => {
         // A visibility the type forbids, to reach the exhaustive default.
         { ...game.cardState, visibility: 'nobody' } as never,
       ),
-    ).toThrow('Invalid card state:');
+    ).toThrow('Invalid visibility: nobody');
   });
 });

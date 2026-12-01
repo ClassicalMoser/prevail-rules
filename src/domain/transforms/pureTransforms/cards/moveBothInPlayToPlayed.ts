@@ -18,7 +18,8 @@ import { moveCardToPlayed } from './moveCardToPlayed';
 export function moveBothInPlayToPlayed(cardState: CardState): CardState {
   // Each branch is written out so the visibility tag and its slices stay
   // paired in the type; the move itself is the same in every view.
-  switch (cardState.visibility) {
+  const { visibility } = cardState;
+  switch (visibility) {
     case 'authoritative': {
       // The full record: both sides' cards are owned.
       const authoritative: CardState = {
@@ -58,12 +59,8 @@ export function moveBothInPlayToPlayed(cardState: CardState): CardState {
     default: {
       // Every visibility is handled above; only a value the type forbids
       // arrives here.
-      // TODO(misleading): the message interpolates the whole card state, so
-      // it reads 'Invalid card state: [object Object]'. Settle by switching
-      // on a named `visibility` and printing it, as
-      // `getHiddenPlayerCardState` does.
-      const _exhaustive: never = cardState;
-      throw new Error(`Invalid card state: ${_exhaustive}`);
+      const _exhaustiveCheck: never = visibility;
+      throw new Error(`Invalid visibility: ${_exhaustiveCheck}`);
     }
   }
 }

@@ -22,12 +22,10 @@ import { throwIfPending } from '@utils';
 import { applyCompleteAttackApplyEvent } from './applyCompleteAttackApplyEvent';
 
 /**
- * Marks the active attack-apply substep finished for the defending player named in the event
- * (ranged single apply vs melee side chosen by initiative order).
- * TODO(misleading): the event names no player; the apply to close is the
- * state's to say (`getAttackApplyToClose`): a shot's only one, or in a melee
- * the second player's unit's before the first player's (§7.5.6). Settle by
- * saying so.
+ * Marks the active attack-apply substep finished. The event names no player;
+ * the apply to close is the state's to say (`getAttackApplyToClose`): a shot's
+ * only one, or in a melee the second player's unit's before the first
+ * player's (§7.5.6).
  */
 describe('applyCompleteAttackApplyEvent function', () => {
   const event: CompleteAttackApplyEvent = {

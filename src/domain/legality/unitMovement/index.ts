@@ -3,7 +3,7 @@
 export { canMoveInto, canMoveThrough, checkDiagonalMove } from './passage';
 
 // Stepping into an enemy: whether it is legal, and the facing it ends on.
-export { canEngageEnemy, getEngagementEndFacing } from './engaging';
+export { canEngageEnemy, findEngagementEndFacing } from './engaging';
 
 // One legal ending of a move, with its cost and the path that reaches it.
 export type { MoveResult } from './explore';

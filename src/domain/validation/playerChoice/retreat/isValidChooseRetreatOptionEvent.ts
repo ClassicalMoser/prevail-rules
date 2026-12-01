@@ -4,15 +4,10 @@ import type { GameState } from '@game';
 import { getLegalChooseRetreatOptionEvents } from '@legality';
 import { isSameMovePath } from '@queries';
 
-// TODO(misleading): "Empty options → not legal" describes a case that no
-// longer arises. `getLegalChooseRetreatOptionEvents` throws when no retreat
-// awaits a choice, and `findRetreatAwaitingChoice` answers only a retreat
-// with at least one path, so the options are never empty. Settled by
-// dropping that sentence.
 /**
  * Validates a ChooseRetreatOptionEvent by membership against
  * {@link getLegalChooseRetreatOptionEvents}: the path must be one of the
- * retreats offered (§9.1.3). Empty options → not legal.
+ * retreats offered (§9.1.3).
  */
 export function isValidChooseRetreatOptionEvent(
   event: ChooseRetreatOptionEvent,

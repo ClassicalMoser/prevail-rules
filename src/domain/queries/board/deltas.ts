@@ -8,12 +8,9 @@ import type { UnitFacing } from '@entities';
  * constant table of deltas per facing would serve all three; settle where it
  * lives (beside `unitFacings`) and whether an unknown facing still throws.
  *
- * TODO(misleading): the row range says A-L and A=0 ... L=11, but the large
- * board runs to row X; settle by naming the range per size or dropping it.
- *
  * The board uses a coordinate system where:
- * - Rows are letters (A-L, depending on the board size), with A being the top row
- * - Moving "north" decreases the row index (A=0, B=1, ..., L=11)
+ * - Rows are letters (A-H on the small board, A-L on the standard, A-X on the large), with A being the top row
+ * - Moving "north" decreases the row index (A=0, B=1, ...)
  * - Moving "south" increases the row index
  * - Orthogonal east and west facings have no row delta
  *
@@ -56,11 +53,8 @@ export const getRowDelta = (facing: UnitFacing): number => {
 /**
  * Calculates the column delta (horizontal movement) for a given facing direction.
  *
- * TODO(misleading): the column range says 1-18, but the large board runs to
- * column 36; settle by naming the range per size or dropping it.
- *
  * The board uses a coordinate system where:
- * - Columns are numbers (1-18, depending on the board size), with 1 being the leftmost column
+ * - Columns are numbers (1-12 on the small board, 1-18 on the standard, 1-36 on the large), with 1 being the leftmost column
  * - Moving "east" increases the column index
  * - Moving "west" decreases the column index
  * - Orthogonal facings (north/south) have no column delta

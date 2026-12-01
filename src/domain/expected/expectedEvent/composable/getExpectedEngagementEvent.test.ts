@@ -164,7 +164,9 @@ describe('getExpectedEngagementEvent function', () => {
 
       expect(() =>
         getExpectedEngagementEvent(engagementState, 'black'),
-      ).toThrow('Defending unit cannot retreat');
+      ).toThrow(
+        'Front engagement resolution with no retreat but not marked as completed',
+      );
     });
 
     it('asks a defender with somewhere to go whether to fall back', () => {

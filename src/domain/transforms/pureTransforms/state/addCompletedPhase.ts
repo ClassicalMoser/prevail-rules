@@ -2,8 +2,8 @@ import type { GameState, PhaseState } from '@game';
 import { updateRoundState } from './updateRoundState';
 
 /**
- * Adds a completed phase to the completed phases set.
- * Handles the immutable update of the completedPhases set.
+ * Adds a completed phase to the completed phases list.
+ * Handles the immutable update of the completedPhases list.
  *
  * @param state - The current game state
  * @param completedPhase - The phase state to add to completed phases
@@ -14,8 +14,6 @@ import { updateRoundState } from './updateRoundState';
  * const newState = addCompletedPhase(state, currentPhaseState);
  * ```
  */
-// TODO(misleading): the header calls `completedPhases` a set; it is a list,
-// in the order the phases ended. Settle by "list".
 // TODO(composition): nothing in this repository reads `completedPhases`; it is
 // written by the phase-completion applies and cleared at `roundEnd`. Settle by
 // naming its reader (a client's round history?) or dropping the record.

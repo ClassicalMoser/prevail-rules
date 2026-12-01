@@ -19,14 +19,11 @@ import { updatePhaseState } from '@transforms';
 
 import { generateResolveRetreatEvent } from './generateResolveRetreatEvent';
 
-// TODO(misleading): the event carries the unit and its path, not a starting
-// placement or an ending; and in a melee the second player's unit falls back
-// first, not the initiative player's (§7.5.6). Settle by rewording the header.
 /**
- * `resolveRetreat` closes a legal retreat: starting placement is the defender on the board,
- * the way back is whatever path and ending the retreat substep recorded. Ranged stacks nest retreat under
+ * `resolveRetreat` closes a legal retreat: the event carries the retreating unit and
+ * the path the retreat substep recorded for the way back. Ranged stacks nest retreat under
  * one defender’s attack-apply; melee can hold two retreats and the procedure picks the
- * initiative player’s path first.
+ * second player’s unit first (§7.5.6).
  */
 describe('generateResolveRetreatEvent function', () => {
   // A unit on E-5 falls straight back one step, whichever way it faces: the

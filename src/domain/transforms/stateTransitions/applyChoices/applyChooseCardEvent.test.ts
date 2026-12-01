@@ -16,11 +16,9 @@ import { applyChooseCardEvent } from './applyChooseCardEvent';
 
 /**
  * Play-cards `chooseCards`: the chosen command card leaves `inHand` and sits in `awaitingPlay`
- * until both sides pick; then the round step advances to `revealCards`.
+ * until both sides pick; the step stays on `chooseCards`, and the expected
+ * engine asks for the reveal once both cards are in.
  */
-// TODO(misleading): the step does not advance to `revealCards`; it stays on
-// `chooseCards`, and the expected engine asks for the reveal once both cards
-// are in (see the case below). Settle by rewording this header.
 describe('applyChooseCardEvent function', () => {
   /** PlayCards.chooseCards with the supplied hands and no card awaiting play yet. */
   function createGameStateInChooseCardsStep(

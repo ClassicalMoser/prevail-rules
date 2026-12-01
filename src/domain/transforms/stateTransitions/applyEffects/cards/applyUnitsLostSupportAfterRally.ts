@@ -14,11 +14,8 @@ import {
 
 /**
  * Routes uncovered (unsupported) units after rally support assignment:
- * removes them from the board, seeds rout discard when morale &gt; 0, and
+ * removes them from the board, opens a rout for any uncovered unit, whatever its Morale, and
  * either stays on the resolve-rally step or advances cleanup.
- * TODO(misleading): the rout opens for any uncovered unit, whatever its
- * Morale; a debt of zero is settled later by `resolveRout`, as the body says.
- * Settle by rewording "when morale > 0" (and the `&gt;` entity) to match.
  *
  * TODO(composition): this is not an effect apply. Its one caller is the
  * player choice `applyAssignUnitSupportEvent`, which deep-imports it from

@@ -207,14 +207,7 @@ function getSingleSideAsked(playerSource: PlayerSource): PlayerSide {
 /**
  * Presentation router for legal player-choice options.
  *
- * TODO(misleading): the next paragraph names `getExpectedEvent`, and
- * "Soft-empty option payloads when enumerators return `null`/`[]`" reads as
- * though this turned a `null` into an empty offer. The body calls
- * `findExpectedEvent`, so a finished game answers `null` here instead of
- * throwing, and it passes each enumerator's answer through unchanged.
- * Settled by rewording both to match.
- *
- * Uses `getExpectedEvent` for what/who, then packages the matching
+ * Uses `findExpectedEvent` for what/who, then packages the matching
  * `@legality` root atoms or event lists. Selection-dependent follow-ups
  * (destinations, targets, lines, …) stay on their existing helpers.
  *
@@ -222,8 +215,8 @@ function getSingleSideAsked(playerSource: PlayerSource): PlayerSide {
  * `@legality` — legality cannot import expected under the layer boundaries.
  *
  * Returns `null` when nothing is owed a choice: the game is over, or the next
- * expected action is a game effect. Soft-empty option payloads when
- * enumerators return `null`/`[]`; an enumerator that throws is a fault and
+ * expected action is a game effect. Otherwise each enumerator's answer is
+ * passed through unchanged; an enumerator that throws is a fault and
  * throws to the caller with its own message.
  *
  * @throws When an enumerator for the expected choice throws.

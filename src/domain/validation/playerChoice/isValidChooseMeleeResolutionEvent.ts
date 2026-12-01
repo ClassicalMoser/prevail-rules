@@ -3,11 +3,6 @@ import type { ChooseMeleeResolutionEvent } from '@events';
 import type { GameState } from '@game';
 import { getLegalChooseMeleeResolutionEvents } from '@legality';
 
-// TODO(misleading): the file is `isValidMeleeResolutionEvent` but its export,
-// and the choice it judges (`chooseMeleeResolution`), carry "choose". Settled
-// by renaming the file `isValidChooseMeleeResolutionEvent.ts`, like its
-// siblings.
-
 /**
  * Validates whether a choose melee resolution event is among the legal options
  * for the current game state.

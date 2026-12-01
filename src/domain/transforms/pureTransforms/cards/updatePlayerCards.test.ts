@@ -13,10 +13,7 @@ import {
 /**
  * Every seat applies the same event, so a player's cards change differently
  * for each: seen where the seat can read the hand, counted where it cannot
- * (§4.1.2).
- *
- * TODO(misleading): §4.1.2 is the reveal of both played cards; that a hand
- * is secret is §1.4. Settle by citing §1.4.
+ * (§1.4).
  */
 describe('updatePlayerCards function', () => {
   const card = createTestCard();

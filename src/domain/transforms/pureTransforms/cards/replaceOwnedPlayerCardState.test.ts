@@ -108,6 +108,6 @@ describe('replaceOwnedPlayerCardState function', () => {
         'black',
         oneCardLeft,
       ),
-    ).toThrow('Invalid card state:');
+    ).toThrow('Invalid visibility: nobody');
   });
 });

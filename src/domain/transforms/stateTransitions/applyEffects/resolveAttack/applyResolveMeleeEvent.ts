@@ -8,12 +8,8 @@ import { updateMeleeAttackApplyState } from '@transforms/pureTransforms';
  * Applies a ResolveMeleeEvent to the game state.
  * Creates AttackApplyStates for both players. A threshold the attack reached marks
  * its rout, retreat or reverse `'pending'`; one it did not reach is
- * `'bypassed'`, so an attack that reaches none writes a completed apply. No
+ * `'bypassed'`, so an attack that reaches none writes an apply with nothing due. No
  * substep is written here: each opener writes its own when its turn comes.
- * TODO(misleading): an attack that reaches none writes an apply with nothing
- * due, but not a completed one: `createAttackApplyState` opens every apply
- * with `completed: false`, and `completeAttackApply` closes it. Settle by
- * saying "an apply with nothing due".
  *
  * @param event - The resolve melee event to apply
  * @param state - The current game state

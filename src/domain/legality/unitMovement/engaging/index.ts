@@ -5,4 +5,4 @@ export { canEngageEnemy } from './canEngageEnemy';
 
 // The facing an engaging move ends on: squared head-on for a front approach,
 // as it arrived otherwise (§6.2.3).
-export { getEngagementEndFacing } from './getEngagementEndFacing';
+export { findEngagementEndFacing } from './findEngagementEndFacing';

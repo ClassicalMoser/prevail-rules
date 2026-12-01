@@ -21,7 +21,8 @@ export function replaceOwnedPlayerCardState(
   player: PlayerSide,
   owned: OwnedCardState,
 ): CardState {
-  switch (cardState.visibility) {
+  const { visibility } = cardState;
+  switch (visibility) {
     case 'authoritative': {
       // The full record holds every card, so either player can be written.
       const authoritative: CardState = {
@@ -65,12 +66,8 @@ export function replaceOwnedPlayerCardState(
     default: {
       // Every visibility is handled above; only a value the type forbids
       // arrives here.
-      // TODO(misleading): the message interpolates the whole card state, so
-      // it reads 'Invalid card state: [object Object]'. Settle by switching
-      // on a named `visibility` and printing it, as
-      // `findOwnedPlayerCardState` does.
-      const _exhaustive: never = cardState;
-      throw new Error(`Invalid card state: ${_exhaustive}`);
+      const _exhaustiveCheck: never = visibility;
+      throw new Error(`Invalid visibility: ${_exhaustiveCheck}`);
     }
   }
 }

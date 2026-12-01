@@ -184,11 +184,8 @@ function routInCurrentContext(
     if (isPending(melee)) {
       return undefined;
     }
-    // TODO(misleading): the slots are named for whose unit holds the result,
-    // and resolve in the reverse order (`getMeleeAppliesInResolutionOrder`).
-    // Settled by rewording as in `findRetreatLocation`.
     // Both sides strike at once, so both can be routing. The slots are named
-    // for the order they resolve in, so the owner is placed in that order.
+    // for whose unit holds the result, so the owner picks the slot.
     const sideApply = findMeleeAttackApplyState(state, melee, player);
     // The other unit's blow is not yet measured.
     if (isPending(sideApply)) {

@@ -12,12 +12,9 @@ import { throwIfPending } from '@utils';
 import { applyChooseMeleeEvent } from './applyChooseMeleeEvent';
 
 /**
- * Resolve-melee phase: player picks which contested hex to resolve next. That coordinate is
+ * Resolve-melee phase: the first player picks which engaged space to resolve next. That coordinate is
  * removed from `remainingEngagements` and becomes `currentMeleeResolutionState.location`.
  */
-// TODO(misleading): the board is square spaces (§2.1.1), not hexes, and the
-// choice is the first player's (§4.4.2). Settle by rewording "contested hex"
-// to "engaged space".
 describe('applyChooseMeleeEvent function', () => {
   /** ResolveMelee step with the given engagement queue and no current resolution yet. */
   function createStateInResolveMeleeStep(

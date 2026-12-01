@@ -8,25 +8,14 @@ import { updateRetreatState } from './updateRetreatState';
  * It writes the rout only; the retreat holding it closes in `settleRout`.
  * Uses composed retreat-state query and updateRetreatState to avoid repetition.
  *
- * TODO(misleading): the example below is out of date. `unitsToRout` is an
- * array, not a `Set`, and `numberToDiscard` is `'pending'` until the penalty
- * is worked out, never `undefined`. Settled by rewriting it from
- * `createOpenedRoutState`, which `applyTriggerRoutFromRetreatEvent` uses.
- *
  * @param state - The current game state
  * @param routState - The new rout state to set
  * @returns A new game state with the updated rout state
  *
  * @example
  * ```ts
- * const newState = updateRetreatRoutState(state, {
- *   substepType: 'rout',
- *   player: 'white',
- *   unitsToRout: new Set([unit]),
- *   numberToDiscard: undefined,
- *   cardsChosen: false,
- *   completed: false,
- * });
+ * const routState = createOpenedRoutState('white', [unit]);
+ * const newState = updateRetreatRoutState(state, routState);
  * ```
  */
 export function updateRetreatRoutState<S extends GameState>(

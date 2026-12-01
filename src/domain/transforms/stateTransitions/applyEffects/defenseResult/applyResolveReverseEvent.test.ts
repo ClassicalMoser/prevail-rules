@@ -25,11 +25,8 @@ import { updatePhaseState } from '@transforms/pureTransforms';
 
 import { applyResolveReverseEvent } from './applyResolveReverseEvent';
 
-// TODO(misleading): "Defender's counterattack facing" — a reverse is not a
-// counterattack; it is a unit shaken and turned about (§9.2). Settle by
-// rewording this header.
 /**
- * Defender’s counterattack facing: turns the unit on its space to the event's `facing` and closes the
+ * A unit shaken and turned about (§9.2): turns the unit on its space to the event's `facing` and closes the
  * reverse substep (`completed`) for ranged or the correct melee apply side.
  */
 describe('applyResolveReverseEvent function', () => {

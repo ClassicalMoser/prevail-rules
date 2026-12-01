@@ -10,7 +10,7 @@ import {
 } from '@testing';
 import { updatePhaseState, updateCurrentInitiative } from '@transforms';
 
-import { isValidChooseMeleeResolutionEvent } from './isValidMeleeResolutionEvent';
+import { isValidChooseMeleeResolutionEvent } from './isValidChooseMeleeResolutionEvent';
 
 /**
  * Phase 4 between melees, with black holding the initiative and these

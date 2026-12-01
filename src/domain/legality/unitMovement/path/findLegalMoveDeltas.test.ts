@@ -183,10 +183,8 @@ describe('findLegalMoveDeltas function', () => {
     });
   });
   describe('a part that leads nowhere is not offered', () => {
-    // TODO(misleading): passing through a friend is §5.4.2, not §6.2.5,
-    // which does not exist. Settled by correcting the citation.
     // A black unit on E-5 facing north with two points of Speed, and friendly
-    // units on D-5 and C-5 it may pass through (§6.2.5: a combined Flexibility
+    // units on D-5 and C-5 it may pass through (§5.4.2: a combined Flexibility
     // of 6). Stepping onto D-5 and then C-5 spends all its Speed on a friend's
     // space, and a unit may not stop on a friend's space, so no move can end
     // after that second step.

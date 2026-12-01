@@ -6,13 +6,9 @@ import {
   updateReverseState,
 } from '@transforms/pureTransforms';
 
-// TODO(misleading): the header says the facing is updated "to the opposite
-// direction". The apply writes whatever facing the event carries, and the
-// procedure leaves it unchanged for a unit still engaged (§7.5.5). Settle by
-// rewording the header to say the unit takes the event's facing.
 /**
  * Applies a ResolveReverseEvent to the game state.
- * Updates the unit's facing to the opposite direction and marks the reverse state as completed.
+ * The unit takes the event's facing and the reverse state is marked as completed.
  *
  * @param event - The resolve reverse event to apply
  * @param state - The current game state

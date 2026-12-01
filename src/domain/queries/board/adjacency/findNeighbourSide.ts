@@ -5,14 +5,11 @@ import { getFlankingSpaces } from './getFlankingSpaces';
 import { getFrontSpaces } from './getFrontSpaces';
 
 /**
- * Which side of a unit a neighbouring space lies on (§2.3.3): one of its
+ * Which side of a unit a neighbouring space lies on (§2.3.2): one of its
  * three front spaces, two flanking spaces at its shoulders, or three back
  * spaces. The answer drives the game's most consequential questions —
  * whether an engagement is legal and what kind it is (§6.2), and whether a
  * friend can lend support (§7.3).
- *
- * TODO(misleading): the three groups are §2.3.2; §2.3.3 is the region behind
- * a unit, a different thing. Settle by citing §2.3.2.
  *
  * TODO(composition): this builds three sets of up to three spaces to place
  * one neighbour. The step facing from the unit to the neighbour

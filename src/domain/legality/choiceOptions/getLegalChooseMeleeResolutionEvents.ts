@@ -26,13 +26,9 @@ export function getLegalChooseMeleeResolutionEvents(
   gameState: GameState,
 ): ChooseMeleeResolutionEvent[] {
   // The order is chosen only on the phase's fighting step.
-  // TODO(misleading): the message says the phase is wrong, but here the phase
-  // is right and its step is not (`getResolveMeleePhaseState` has already
-  // refused a wrong phase). Settled by a message naming the step, as
-  // `getLegalChooseCardOptions` does.
   const phaseState = getResolveMeleePhaseState(gameState);
   if (phaseState.step !== 'resolveMelee') {
-    throw new Error('Not in resolve melee phase');
+    throw new Error(`Not on the resolveMelee step: ${phaseState.step}`);
   }
 
   // The order of the melees is chosen between them: while one is being
@@ -74,6 +70,6 @@ export function getLegalChooseMeleeResolutionEvents(
   }
 
   // Build the result
-  // What `isValidMeleeResolutionEvent` checks the first player's pick against.
+  // What `isValidChooseMeleeResolutionEvent` checks the first player's pick against.
   return result;
 }

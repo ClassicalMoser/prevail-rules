@@ -8,20 +8,13 @@ import { removeUnitFromBoard } from './removeUnitFromBoard';
 /**
  * A unit changes where it stands: lifted from the space it is in and set down
  * at its new placement. Whatever the reason it moves (a move order, a retreat,
- * a turn to face a flank attack, or a reverse that turns it where it stands),
- * the board changes the same way, and it is always the unit the board holds
+ * a reverse that turns it where it stands, or a rear engagement's attacker
+ * stepping into the space its routed defender left), the board changes the
+ * same way, and it is always the unit the board holds
  * that is set down. An event names a unit by who it is; the stats it carries
  * are the board's to say.
  *
  * The board and the unit's entry in the index change in the same write.
- *
- * TODO(misleading): "a turn to face a flank attack" names no caller. The
- * defender of a flank engagement is turned as the attacker joins it, by
- * `moveUnitIntoEngagement` (§6.3.4). The callers are a move onto open ground
- * (`applyMoveUnitEvent`), a retreat, a reverse, and a rear engagement's
- * attacker stepping into the space its routed defender left
- * (`applyStartEngagementEvent`). Settled by naming those in place of the
- * flank turn.
  *
  * @param state - The game, with the unit on the board
  * @param unit - Who the unit is; it must be on the board

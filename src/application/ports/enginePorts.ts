@@ -9,11 +9,7 @@ export interface EnginePorts {
   /** Everyone to tell of a stored change, each listening to one game. */
   gameStateSubscribers: GameStateSubscriber[];
   /**
-   * TODO(misleading): the game has no dice, so no procedure rolls; the rally
-   * burn draws a card at random from the played pile (§10.3.2). Settle by
-   * saying "draw".
-   *
-   * The draw for procedures that roll (currently the rally burn).
+   * The draw for procedures that draw (currently the rally burn).
    * Live play passes `mathRandom` from `@application/infra`; a recorded flow
    * passes a fixed source so the same transcript produces the same game.
    */

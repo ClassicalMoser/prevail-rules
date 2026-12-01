@@ -10,16 +10,13 @@ import {
   getRangedAttackReverseState,
 } from '@queries';
 
-// TODO(misleading): the header says the new facing is the opposite of the
-// current one, and that the event carries the unit's placement. A unit still
-// engaged keeps its facing (§7.5.5), and the event carries the unit and its
-// facing, not a placement. Settle by rewording the header and `@returns`.
 /**
  * Generates a ResolveReverseEvent by calculating the new facing
- * (opposite of current facing) for a unit that is being reversed.
+ * for a unit that is being reversed: the opposite of its current facing,
+ * or unchanged while it is still engaged (§7.5.5).
  *
  * @param state - The current game state
- * @returns A complete ResolveReverseEvent with the reversed unit placement
+ * @returns A complete ResolveReverseEvent with the reversed unit and its facing
  * @throws Error if not in a valid state for reverse resolution
  */
 export function generateResolveReverseEvent(

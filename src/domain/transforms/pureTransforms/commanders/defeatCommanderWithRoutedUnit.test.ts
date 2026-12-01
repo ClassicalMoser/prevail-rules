@@ -27,10 +27,8 @@ describe('defeatCommanderWithRoutedUnit function', () => {
   });
 
   it('leaves an enemy commander sharing the space where it is', () => {
-    // Black's commander rode into E-5 with its own unit (§4.3.10, A4); white's
+    // Black's commander rode into E-5 with its own unit (§4.3.10); white's
     // is there too.
-    // TODO(misleading): the rulebook appendix has no entry A4 any more; the
-    // ride into an engagement is §4.3.10 alone. Settle by dropping "A4".
     const withWhite = deployCommander(base, 'white', 'E-5');
     const state = deployCommander(withWhite, 'black', 'E-5');
 

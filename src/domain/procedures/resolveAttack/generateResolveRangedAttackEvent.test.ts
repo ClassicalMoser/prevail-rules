@@ -56,13 +56,10 @@ function shootingCavalry(
 }
 
 /**
- * `resolveRangedAttack` is the first ranged strike roll: attacker/defender commitments must be
+ * `resolveRangedAttack` is the first measure of a ranged strike: attacker/defender commitments must be
  * settled, and there must be no attack-apply substep yet. Outcome exposes rout/retreat/reverse
  * flags; where a retreat may go is worked out when that retreat opens.
  */
-// TODO(misleading): "roll" — the game has no dice; a shot is measured, its
-// attack value set against the target's thresholds (§7.4.3, §7.5.1). Settle
-// by saying "measure".
 describe('generateResolveRangedAttackEvent function', () => {
   it('records what the shot reached against its target, and nothing else', () => {
     // A second skirmisher, ordered by the same Shoot and able to make the same

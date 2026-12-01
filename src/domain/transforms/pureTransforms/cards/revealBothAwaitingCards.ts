@@ -26,7 +26,8 @@ export function revealBothAwaitingCards<C extends CardState>(
   cardState: C,
   revealed: { black: CommandCard; white: CommandCard },
 ): C {
-  switch (cardState.visibility) {
+  const { visibility } = cardState;
+  switch (visibility) {
     case 'authoritative': {
       // The full record holds both waiting cards, so each hand's own copy
       // goes into play and the event's copies are not read.
@@ -69,12 +70,8 @@ export function revealBothAwaitingCards<C extends CardState>(
     default: {
       // Every visibility is handled above; only a value the type forbids
       // arrives here.
-      // TODO(misleading): the message interpolates the whole card state, so
-      // it reads 'Invalid card state: [object Object]'. Settle by switching
-      // on a named `visibility` and printing it, as
-      // `getHiddenPlayerCardState` does.
-      const _exhaustive: never = cardState;
-      throw new Error(`Invalid card state: ${_exhaustive}`);
+      const _exhaustiveCheck: never = visibility;
+      throw new Error(`Invalid visibility: ${_exhaustiveCheck}`);
     }
   }
 }

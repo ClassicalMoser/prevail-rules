@@ -123,7 +123,7 @@ describe('getLegalChooseMeleeResolutionEvents function', () => {
     const state = updatePhaseState(base, phase);
 
     expect(() => getLegalChooseMeleeResolutionEvents(state)).toThrow(
-      'Not in resolve melee phase',
+      'Not on the resolveMelee step: complete',
     );
   });
 });

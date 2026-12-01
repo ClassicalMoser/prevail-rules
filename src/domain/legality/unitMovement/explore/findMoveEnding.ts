@@ -3,7 +3,7 @@ import type { MoveResult } from './moveResult';
 import type { MoveState } from './moveState';
 import { createUnitPlacement } from '@factories';
 import { canMoveInto } from '../passage';
-import { getEngagementEndFacing } from '../engaging';
+import { findEngagementEndFacing } from '../engaging';
 import { isWithinMoveBounds } from './isWithinMoveBounds';
 
 /**
@@ -71,7 +71,7 @@ export function findMoveEnding(
   // (§6.3.1). Open ground keeps the facing the step arrived on. Whether the
   // point is there to spend was settled above: `canEngageEnemy`, inside
   // `canMoveInto`, refuses a front approach that cannot afford the turn.
-  const engagementEnd = getEngagementEndFacing(
+  const engagementEnd = findEngagementEndFacing(
     context.gameState.boardState,
     state.coordinate,
     state.cameFrom,

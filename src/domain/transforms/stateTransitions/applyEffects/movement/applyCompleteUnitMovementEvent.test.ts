@@ -16,12 +16,10 @@ import {
 import { applyCompleteUnitMovementEvent } from './applyCompleteUnitMovementEvent';
 
 /**
- * After path + engagement finish, completeUnitMovement clears CRS and either
- * waits for the next moveUnit or advances the issue-commands step. The mover
+ * After path + engagement finish, completeUnitMovement only clears the unit's
+ * move (CRS), whatever is left: the expected engine asks for the next moveUnit
+ * or for completeMovementCommand. The mover
  * already stands where its move ends; this sets nobody down.
- * TODO(misleading): this effect never advances the step; the expected engine
- * asks for completeMovementCommand for that, as the second case shows.
- * Settle by saying it only clears the unit's move, whatever is left.
  */
 describe('applyCompleteUnitMovementEvent function', () => {
   const event = {

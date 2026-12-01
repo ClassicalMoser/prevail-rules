@@ -26,9 +26,7 @@ describe('moveCommanderOnBoard function', () => {
   });
 
   it('the other side’s commander in the same space stays put', () => {
-    // Both commanders may share a space (§2.2.3); only black's is moved.
-    // TODO(misleading): §2.2.3 is the rule that nothing enters an engaged
-    // space; commanders sharing a space is §2.2.2. Settle by citing §2.2.2.
+    // Both commanders may share a space (§2.2.2); only black's is moved.
     const shared = deployCommander(state, 'white', 'E-5');
 
     const moved = moveCommanderOnBoard(shared, 'black', 'C-5');

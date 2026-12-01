@@ -20,14 +20,10 @@ import { updatePhaseState } from '@transforms';
 
 import { generateResolveReverseEvent } from './generateResolveReverseEvent';
 
-// TODO(misleading): a reverse is not a pivot to strike back; it stands for a
-// unit thrown into disorder (§9.2). The event carries the unit and the facing
-// it ends with, read from the board, not a placement from the reverse
-// substep. Settle by rewording the header.
 /**
- * `resolveReverse` is the defender pivoting to strike back: context is ranged vs melee,
- * unit is the reversing defender’s board placement, and new placement is the factory default
- * from the reverse substep (facing flips for the shown geometries).
+ * `resolveReverse` is the defender thrown into disorder (§9.2): context is ranged vs melee,
+ * and the event carries the reversing unit and the facing it ends with, read from
+ * the board (flipped, or unchanged while it is still engaged, §7.5.5).
  */
 describe('generateResolveReverseEvent function', () => {
   // The black archer that shot, two spaces ahead of white's target on E-5.

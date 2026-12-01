@@ -21,20 +21,16 @@ export function applyResolveInitiativeEvent<S extends GameState>(
   event: ResolveInitiativeEvent,
   state: S,
 ): S {
-  // Safe broad type cast because we know the event is for the board type
-  // TODO(misleading): there is no cast here, and no board type; the line
-  // insists the game is playing cards, and throws otherwise. Settle by
-  // rewording to say initiative is decided only while cards are played (§4.1).
+  // Initiative is decided only while cards are played (§4.1), so the game must
+  // be playing cards, and this throws otherwise.
   // Advance to complete step
   // Deciding initiative is the last thing card play does (§4.1.3); the
   // commanders move next.
   const stepComplete = updatePlayCardsStep(state, 'complete');
 
-  // Safe broad type cast because we know the event is for the board type
-  // TODO(misleading): no cast here either. The procedure compared the two
-  // cards in play: the lower initiative wins, and a tie leaves it with the
-  // side that held it (§4.1.3, §4.1.4). That side is the first player for the
-  // rest of the round (§4.1.5).
+  // The procedure compared the two cards in play: the lower initiative wins,
+  // and a tie leaves it with the side that held it (§4.1.3, §4.1.4). That side
+  // is the first player for the rest of the round (§4.1.5).
   const stateWithInitiative = updateCurrentInitiative(
     stepComplete,
     event.player,

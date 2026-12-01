@@ -88,10 +88,7 @@ describe('isValidCommitToMovementEvent function', () => {
     });
   });
 
-  // TODO(misleading): "and empty modifiers" is left from when a commitment
-  // event carried its modifiers; it now carries only the card or 'none'.
-  // Settled by a title that states the refusal alone.
-  it('accepts refusing with no card and empty modifiers', () => {
+  it('accepts refusing with no card', () => {
     const state = moveAwaitingBlack();
     const event = createCommitToMovementEvent({
       committedCard: 'none',

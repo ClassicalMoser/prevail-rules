@@ -8,10 +8,7 @@ import { replaceOwnedPlayerCardState } from './replaceOwnedPlayerCardState';
 /**
  * How one player's cards change, for each way a seat can hold them. A hand is
  * in view to the full record and to its owner's seat; an opponent's seat and a
- * spectator see only how many cards it holds (§4.1.2).
- *
- * TODO(misleading): §4.1.2 is the reveal of both played cards; that a hand
- * is secret is §1.4. Settle by citing §1.4.
+ * spectator see only how many cards it holds (§1.4).
  */
 export interface PlayerCardsChange {
   /** The change where this view can see the player's cards. */

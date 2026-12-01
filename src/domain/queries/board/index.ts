@@ -59,9 +59,7 @@ export { getBoardSpace } from './getBoardSpace';
 // The single unit standing on a coordinate, with its placement.
 export { getSingleUnitWithPlacementAtCoordinate } from './getSingleUnitWithPlacementAtCoordinate';
 
-// Space occupied by a side's commander.
-// TODO(misleading): commanders do not occupy space (§2.2.2); settle as "the
-// space a side's commander stands on".
+// The space a side's commander stands on.
 export { findCommanderSpace } from './findCommanderSpace';
 // The same, insisting the commander is on the board.
 export { getCommanderSpace } from './getCommanderSpace';

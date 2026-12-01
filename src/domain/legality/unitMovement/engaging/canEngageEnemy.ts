@@ -7,7 +7,7 @@ import {
   hasSingleUnit,
   isFriendlyUnit,
 } from '@queries';
-import { getEngagementEndFacing } from './getEngagementEndFacing';
+import { findEngagementEndFacing } from './findEngagementEndFacing';
 
 /**
  * Incremental function to check whether engagement is legal from an adjacent space.
@@ -76,14 +76,14 @@ export function canEngageEnemy(
 
   // From a front space: only if the unit can square up head-on as it
   // closes, which costs a point unless it already faces that way
-  // (§6.2.3). `getEngagementEndFacing` says what squaring costs.
+  // (§6.2.3). `findEngagementEndFacing` says what squaring costs.
   // (Were this test dropped, a step from a space that is not a neighbour
-  // would still be refused: `getEngagementEndFacing` finds no squaring for
+  // would still be refused: `findEngagementEndFacing` finds no squaring for
   // it.)
   // The parenthesis above says why: a mutant making this test always true is
   // equivalent, as a step from anywhere but the front still finds no squaring.
   if (approach === 'front') {
-    const squaring = getEngagementEndFacing(
+    const squaring = findEngagementEndFacing(
       board,
       destinationCoordinate,
       adjacentCoordinate,

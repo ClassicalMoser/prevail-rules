@@ -94,6 +94,6 @@ describe('revealBothAwaitingCards function', () => {
         { ...game.cardState, visibility: 'nobody' } as never,
         revealed,
       ),
-    ).toThrow('Invalid card state:');
+    ).toThrow('Invalid visibility: nobody');
   });
 });

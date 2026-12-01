@@ -9,11 +9,8 @@ import {
  * Applies a ResolveEngageRetreatOptionEvent to the game state: the retreats
  * the defender may make are recorded in the front engagement. With none, the
  * defender stands and the engagement ends here.
- * Uses `getFrontEngagementStateFromMovement` (panicky narrowing) instead of a manual
+ * Uses `updateFrontEngagementResolutionState` (panicky narrowing) instead of a manual
  * front-type check.
- * TODO(misleading): this apply does not call `getFrontEngagementStateFromMovement`
- * itself; `updateFrontEngagementResolutionState` does, and throws outside a
- * front engagement. Settle by naming the transform that narrows.
  *
  * @param event - The resolve engage retreat option event to apply
  * @param state - The current game state

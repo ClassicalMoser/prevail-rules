@@ -108,9 +108,7 @@ export function generateResolveMeleeEvent(state: GameState): ResolveMeleeEvent {
     whiteCommitmentModifiers,
   );
 
-  // Legal retreat hexes are computed when the retreat opens, not on this event.
-  // TODO(misleading): "hexes" — the board is square spaces (§2.1.1). Settle by
-  // saying "spaces", or "retreats" as `getLegalRetreats` does.
+  // Legal retreats are computed when the retreat opens, not on this event.
   // The event records what each blow reached, by the colour of the unit it
   // struck; the transform writes each unit's apply, and the results are
   // carried out a stage at a time, the second player's unit first (§7.5.6).

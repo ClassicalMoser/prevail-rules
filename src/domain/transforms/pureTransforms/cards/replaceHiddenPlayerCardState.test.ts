@@ -120,6 +120,6 @@ describe('replaceHiddenPlayerCardState function', () => {
         'black',
         oneCardFewer,
       ),
-    ).toThrow('Invalid card state:');
+    ).toThrow('Invalid visibility: nobody');
   });
 });

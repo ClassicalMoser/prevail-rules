@@ -8,15 +8,9 @@ import type { PhaseState } from '@game';
  * {@link PhaseState} return widens spatial phases and breaks callers that need
  * `ResolveMeleePhaseState` (and similar).
  *
- * The `as TPhase` assertion matches the domain rule that every phase allows a `complete`
- * step; the spread alone does not prove that to TypeScript for generic `TPhase`.
- *
  * @param phaseState - The current phase state
  * @returns The same phase branch with `step: "complete"`
  */
-// TODO(misleading): the header speaks of an `as TPhase` assertion; the code
-// has none, and the annotation alone compiles. Settle by dropping that
-// paragraph.
 export function markPhaseAsComplete<TPhase extends PhaseState>(
   phaseState: TPhase,
 ): TPhase {

@@ -10,11 +10,9 @@ import {
 import { canReverseUnit } from './canReverseUnit';
 
 /**
- * A unit can reverse once it is alone on its hex. An engagement blocks it.
+ * A unit can reverse once it is alone in its space. An engagement blocks it.
  * A unit that has left the board cannot be asked.
  *
- * TODO(misleading): the board is a grid of square spaces (§2.1.1), not hexes;
- * "alone in its space" would say it.
  */
 describe('canReverseUnit function', () => {
   it('lets a unit alone in its space reverse', () => {

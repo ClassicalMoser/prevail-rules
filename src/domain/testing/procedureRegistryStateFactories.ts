@@ -8,14 +8,6 @@ import {
  * Minimal `GameState` builders for each {@link GameEffectType}, used to drive
  * `generateEventFromProcedure` in registry tests.
  *
- * Phase literals use `@entities/sequence/phases` (not the `@entities` barrel) so this file
- * does not pull expected-event schemas during init.
- *
- * TODO(misleading): there is no `@entities/sequence/phases`; the phases are in
- * `@game`, and this file builds them through the `@testing` phase fixtures
- * rather than from literals. To settle: say what, if anything, the file must
- * avoid importing at init, or drop the paragraph.
- *
  * No Vitest imports.
  */
 import type {

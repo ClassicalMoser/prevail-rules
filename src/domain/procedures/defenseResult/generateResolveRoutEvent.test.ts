@@ -22,13 +22,9 @@ import { updatePhaseState } from '@transforms';
 
 import { generateResolveRoutEvent } from './generateResolveRoutEvent';
 
-// TODO(misleading): the event carries the paying player and the penalty, not
-// the affected units; and the order the two melee sides are asked in decides
-// nothing, since only one rout is ever awaiting its penalty. Settle by
-// rewording the header.
 /**
- * `resolveRout` materializes rout discards: penalty and affected units come from whichever
- * rout substep is active—ranged attack-apply, melee (initiative player’s apply first),
+ * `resolveRout` materializes rout discards: the paying player and the penalty come from whichever
+ * rout substep is active—ranged attack-apply, melee (the one rout awaiting its penalty),
  * rear engagement during movement, or cleanup rally after failed support.
  */
 describe('generateResolveRoutEvent function', () => {

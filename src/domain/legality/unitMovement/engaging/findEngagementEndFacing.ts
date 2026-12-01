@@ -9,8 +9,6 @@ import {
   hasSingleUnit,
 } from '@queries';
 
-// TODO(misleading): answers `undefined` when there is nothing to engage, so
-// by the find/get rule it is a `find`. Settled by renaming it.
 /**
  * The facing an engaging move ends on, and what the ending costs beyond the
  * step. A front approach ends **squared up, head on** — facing directly
@@ -25,7 +23,7 @@ import {
  * @param approachCoordinate - The space the last step left
  * @returns The final facing and the squaring turn the move must include (`null` when none is needed, which costs nothing), or `undefined` when there is no lone unit to engage or the two spaces are not neighbours
  */
-export function getEngagementEndFacing(
+export function findEngagementEndFacing(
   board: Board,
   defenderCoordinate: Coordinate,
   approachCoordinate: Coordinate,

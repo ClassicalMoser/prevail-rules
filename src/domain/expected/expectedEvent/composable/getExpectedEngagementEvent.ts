@@ -83,11 +83,8 @@ export function getExpectedEngagementEvent(
     // and a stage left out fails to compile.
     const byStage: Record<FrontEngagementStage, () => ExpectedEventInfo> = {
       defenderCommitting: () => {
-        // The defender may commit a card for the fight first (§6.3.2).
-        // TODO(misleading): the card is not for the fight. §6.3.2 step 1 and
-        // §8.4 have the defender commit for Speed or Flexibility, which counts
-        // toward falling back; a card for the melee comes in Phase 4 (§7.2.2).
-        // Settle by saying "for Speed or Flexibility, toward falling back".
+        // The defender may commit a card for Speed or Flexibility, toward
+        // falling back, first (§6.3.2).
         const defenderCommits: ExpectedEventInfo = {
           actionType: 'playerChoice',
           choiceType: 'commitToMovement',
@@ -111,11 +108,9 @@ export function getExpectedEngagementEvent(
         // (§6.3.2). The effect that found no retreats closes the engagement in
         // the same write (`applyResolveEngageRetreatOptionEvent`), so an open
         // engagement here is a fault in that write.
-        // TODO(misleading): the message reads as a rule ("cannot retreat"),
-        // not the fault it is: the engagement should already be complete.
-        // Settle by a message saying the engagement with no retreat was not
-        // closed, as the `'defenderStands'` and `'retreated'` cases do.
-        throw new Error('Defending unit cannot retreat');
+        throw new Error(
+          'Front engagement resolution with no retreat but not marked as completed',
+        );
       },
       defenderDeciding: () => {
         // A defender that may fall back chooses whether to (§6.3.2 step 3).

@@ -22,7 +22,7 @@ import { isValidSetupUnitsEvent } from './setupUnits';
 import { isValidChooseCardEvent } from './isValidChooseCardEvent';
 import { isValidChooseRallyEvent } from './isValidChooseRallyEvent';
 import { isValidChooseRoutDiscardEvent } from './isValidChooseRoutDiscardEvent';
-import { isValidChooseMeleeResolutionEvent } from './isValidMeleeResolutionEvent';
+import { isValidChooseMeleeResolutionEvent } from './isValidChooseMeleeResolutionEvent';
 import { isValidMoveCommanderEvent } from './isValidMoveCommanderEvent';
 
 /**

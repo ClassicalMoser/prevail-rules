@@ -22,10 +22,8 @@ export function applyMoveCommanderEvent<S extends GameState>(
   event: MoveCommanderEvent,
   state: S,
 ): S {
-  // Safe type broadening because we know the event is for the board type
-  // TODO(misleading): nothing here broadens a type or reads a board type. The
-  // line beneath reads Phase 2's state, throwing outside it, so the step after
-  // this player's turn can be found. Settle by rewording to say so.
+  // Phase 2's state is read, throwing outside it, so the step after this
+  // player's turn can be found.
   const currentPhaseState = getMoveCommandersPhaseState(state);
   const side = event.player;
 

@@ -22,7 +22,8 @@ export function replaceHiddenPlayerCardState(
   player: PlayerSide,
   hidden: HiddenCardState,
 ): CardState {
-  switch (cardState.visibility) {
+  const { visibility } = cardState;
+  switch (visibility) {
     case 'authoritative': {
       // The full record hides no hand, so a face-down write is a fault.
       throw new Error('No hidden player under authoritative visibility');
@@ -64,12 +65,8 @@ export function replaceHiddenPlayerCardState(
     default: {
       // Every visibility is handled above; only a value the type forbids
       // arrives here.
-      // TODO(misleading): the message interpolates the whole card state, so
-      // it reads 'Invalid card state: [object Object]'. Settle by switching
-      // on a named `visibility` and printing it, as
-      // `getHiddenPlayerCardState` does.
-      const _exhaustive: never = cardState;
-      throw new Error(`Invalid card state: ${_exhaustive}`);
+      const _exhaustiveCheck: never = visibility;
+      throw new Error(`Invalid visibility: ${_exhaustiveCheck}`);
     }
   }
 }

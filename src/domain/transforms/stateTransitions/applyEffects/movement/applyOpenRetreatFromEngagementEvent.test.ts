@@ -17,14 +17,11 @@ import { applyOpenRetreatFromEngagementEvent } from './applyOpenRetreatFromEngag
 
 /**
  * Opens the retreat of a defender engaged from the front that chose to fall
- * back (§6.3.2), writing the retreats its procedure recorded on the event.
- * The transform does not judge them, so each case varies the event to show
- * one branch.
+ * back (§6.3.2), writing the retreats the engagement recorded.
+ * The transform does not judge them, so each case varies the engagement to
+ * show one branch; the event carries nothing.
  *
  * White's defender stands on E-5 facing north, where it was engaged.
- * TODO(misleading): the event carries nothing; the retreats are the ones the
- * engagement recorded, so each case varies the engagement, not the event.
- * Settle by saying so.
  */
 describe('applyOpenRetreatFromEngagementEvent function', () => {
   const event = {
